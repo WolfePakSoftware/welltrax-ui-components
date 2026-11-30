@@ -25,7 +25,7 @@ It's an extension of the blueprint framework. It has other components that are n
 This library requires the PakEnergy Design System and UI roles to be mounted in your app:
 
 ```tsx
-import '@pakenergy/design-system/dist/tokens.css';
+import '@pakenergy/design-system/tokens.css';
 import { UIRoles } from 'welltrax-ui-components';
 
 function App() {

@@ -220,7 +220,7 @@ function scanFileForColors(
   const content = readFileSync(filePath, 'utf-8');
   const lines = content.split('\n');
   const violations: ColorViolation[] = [];
-  const relativePath = filePath.replace(join(__dirname, '../../../..'), '');
+  const relativePath = filePath.replace(join(__dirname, '../../../..'), '').replace(/\\/g, '/');
 
   // Allow hex literals ONLY in roles.ts
   if (relativePath.includes('/theme/roles.')) {

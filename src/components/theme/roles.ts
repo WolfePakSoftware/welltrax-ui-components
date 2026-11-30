@@ -13,6 +13,7 @@ export const UIRoles = createGlobalStyle`
   :where(:root) {
     /* Border roles */
     --ui-border: #8e8e8e5b;
+    --ui-pagination-border: #f5f5f5;
 
     /* Focus roles */
     --ui-focus-outline: #10161a66;

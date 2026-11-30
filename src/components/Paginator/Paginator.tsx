@@ -287,7 +287,7 @@ export class VPagination extends Component<VPaginatorProps, IState> {
     return {
       display: 'flex',
       alignItems: 'center',
-      border: 'solid 1px var(--ui-border)',
+      border: 'solid 1px var(--ui-pagination-border)',
       borderRadius: this.getBorderRadius(),
       width: 'fit-content',
       ...this.props.style
