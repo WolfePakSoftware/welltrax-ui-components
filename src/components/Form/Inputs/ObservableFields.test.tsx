@@ -2,8 +2,8 @@
  * @jest-environment jsdom-fourteen
  */
 // Runs src through Babel, which defines decorated fields up front; the tsc-built lib is checked separately.
-import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import React, { act } from 'react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { FieldState } from 'formstate';
 import { VNumericField } from './NumericField';
 import { VSelectField } from './SelectField';

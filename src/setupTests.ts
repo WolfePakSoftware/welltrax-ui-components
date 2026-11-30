@@ -1,8 +1,11 @@
 import '@testing-library/jest-dom/extend-expect';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { flushSync } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { UIRoles } from './components/theme';
 
 const uiRolesContainer = document.createElement('div');
 document.body.appendChild(uiRolesContainer);
-ReactDOM.render(React.createElement(UIRoles), uiRolesContainer);
+flushSync(() =>
+  createRoot(uiRolesContainer).render(React.createElement(UIRoles))
+);
