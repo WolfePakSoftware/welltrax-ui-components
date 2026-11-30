@@ -19,7 +19,7 @@ export const DnDListContainer = styled.div`
         : 'var(--ui-drag-active)'
       : props.background
       ? props.background
-      : 'var(--ui-muted-neutral-light)'};
+      : 'var(--ui-dnd-background)'};
   padding: ${(props: IDnDList) => (props.padding ? props.padding : '5px')};
   margin: ${(props: IDnDList) => (props.margin ? props.margin : 0)};
   display: ${(props: IDnDList) =>

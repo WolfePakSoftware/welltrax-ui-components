@@ -12,16 +12,16 @@ import { createGlobalStyle } from 'styled-components';
 export const UIRoles = createGlobalStyle`
   :where(:root) {
     /* Border roles */
-    --ui-border: #8e8e8e5b;
+    --ui-border: #8e8e8e5c;
     --ui-pagination-border: #f5f5f5;
 
     /* Focus roles */
     --ui-focus-outline: #10161a66;
     --ui-focus-ring: #137cbd;
-    --ui-focus-glow: #137cbd4c;
+    --ui-focus-glow: #137cbd4d;
 
     /* Interactive state roles */
-    --ui-hover: #a7b6c24c;
+    --ui-hover: #a7b6c24d;
     --ui-drag-active: #add8e6;
     --ui-item-selected: #68a7da99;
     --ui-area-active: #4bacef66;
@@ -29,20 +29,21 @@ export const UIRoles = createGlobalStyle`
 
     /* Text roles */
     --ui-text-subtle-primary: #808080;
-    --ui-text-subtle-transparent: #313b4344;
+    --ui-text-subtle-transparent: #313b4345;
     --ui-text-disabled-light: #d2d5d8;
     --ui-text-disabled-medium: #cccccc;
     --ui-fill-disabled: #ced9e080;
 
     /* Utility roles */
-    --ui-skeleton: #10161a19;
-    --ui-overlay-backdrop: #0000004c;
+    --ui-skeleton: #10161a1a;
+    --ui-overlay-backdrop: #0000004d;
     --ui-overlay-preview: #a9a9a9b0;
     --ui-shadow: #10161a33;
 
     /* Active/background roles */
     --ui-pagination-active: #396faa;
     --ui-steps-active: #137cbd;
+    --ui-dnd-background: #eae8e8;
     --ui-muted-neutral-light: #e8e8e8;
     --ui-muted-neutral-medium: #dcdcdc;
     --ui-progress-pending: #eff6fd;
@@ -50,6 +51,8 @@ export const UIRoles = createGlobalStyle`
 
     /* Foreground roles */
     --ui-active-foreground: #ffffff;
+    --ui-gradient-near-white-1: #fbfbfb;
+    --ui-gradient-near-white-2: #fefefe;
     --ui-foreground-on-card: #182026;
     --ui-foreground-on-card-dark: #3d3e3e;
     --ui-muted-foreground-text-medium: #7b7d82;

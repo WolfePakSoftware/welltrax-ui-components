@@ -1,6 +1,8 @@
 import React from 'react';
 import { act, fireEvent, render } from '@testing-library/react';
 import { DnDList } from './DnDList';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
 const list = [
   { id: 'a', content: 'Alpha' },
@@ -27,4 +29,10 @@ it('moves an item with the keyboard and reports the new order', () => {
   fireEvent.keyDown(handle, { key: ' ', keyCode: 32 });
   act(() => jest.runAllTimers());
   expect(onDragAndDrop).toHaveBeenCalledWith([list[1], list[0]]);
+});
+
+it('uses --ui-dnd-background for default background (not --ui-muted-neutral-light)', () => {
+  const styleFile = readFileSync(join(__dirname, 'style.tsx'), 'utf-8');
+  expect(styleFile).toContain("'var(--ui-dnd-background)'");
+  expect(styleFile).not.toContain("'var(--ui-muted-neutral-light)'");
 });

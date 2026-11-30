@@ -4,6 +4,8 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { SearchSelect } from './SearchSelect';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
 const options = [
   { value: 1, label: 'Alpha' },
@@ -87,4 +89,14 @@ describe('SearchSelect multi: typing into a closed select', () => {
       expect(input.value).toBe(expectedText);
     }
   );
+});
+
+describe('SearchSelect gradient', () => {
+  it('uses --ui-gradient-near-white-1 and --ui-gradient-near-white-2 for gradient stops', () => {
+    const styledFile = readFileSync(join(__dirname, 'styled.tsx'), 'utf-8');
+    expect(styledFile).toContain('var(--ui-gradient-near-white-1)');
+    expect(styledFile).toContain('var(--ui-gradient-near-white-2)');
+    expect(styledFile).not.toContain('var(--ui-active-foreground) 10%');
+    expect(styledFile).not.toContain('var(--ui-active-foreground) 90%');
+  });
 });
