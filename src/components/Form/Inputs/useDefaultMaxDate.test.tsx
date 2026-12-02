@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { render } from '@testing-library/react';
 import { Boundary } from '@blueprintjs/core';
 import { VDateRangePicker } from './DateRange';
 import { DateRangeDateTimeSection } from './CustomDateRange/components/DateRangeDateTimeSection';
@@ -39,10 +39,8 @@ afterAll(() => {
 });
 
 const lastMaxDate = (element: JSX.Element) => {
-  const div = document.createElement('div');
   mockMaxDates.length = 0;
-  ReactDOM.render(element, div);
-  ReactDOM.unmountComponentAtNode(div);
+  render(element).unmount();
   return mockMaxDates[mockMaxDates.length - 1]?.getTime();
 };
 
