@@ -16,8 +16,8 @@ export const FlexDiv = styled.div`
   background: linear-gradient(
     180deg,
     transparent 0%,
-    var(--ui-active-foreground) 10%,
-    var(--ui-active-foreground) 90%,
+    var(--ui-gradient-near-white-1) 10%,
+    var(--ui-gradient-near-white-2) 90%,
     transparent 100%
   );
   margin-right: 1px;

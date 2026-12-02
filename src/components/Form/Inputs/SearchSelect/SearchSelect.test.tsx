@@ -4,6 +4,8 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { SearchSelect } from './SearchSelect';
+import { FlexDiv } from './styled';
+import { UIRoles } from '../../../theme/roles';
 
 const options = [
   { value: 1, label: 'Alpha' },
@@ -87,4 +89,26 @@ describe('SearchSelect multi: typing into a closed select', () => {
       expect(input.value).toBe(expectedText);
     }
   );
+});
+
+describe('SearchSelect gradient', () => {
+  it('uses --ui-gradient-near-white-1 (#fbfbfb) and --ui-gradient-near-white-2 (#fefefe) for gradient stops', () => {
+    const { container } = render(
+      <>
+        <UIRoles />
+        <FlexDiv disabled={false} data-testid="flex-div" />
+      </>
+    );
+    const flexDiv = container.querySelector('[data-testid="flex-div"]') as HTMLElement;
+    expect(flexDiv).toBeInTheDocument();
+
+    const allStyles = Array.from(container.ownerDocument.querySelectorAll('style'))
+      .map(s => s.textContent || '')
+      .join('');
+
+    expect(allStyles).toContain('--ui-gradient-near-white-1:#fbfbfb');
+    expect(allStyles).toContain('--ui-gradient-near-white-2:#fefefe');
+    expect(allStyles).toMatch(/linear-gradient[\s\S]*var\(--ui-gradient-near-white-1\)/);
+    expect(allStyles).toMatch(/linear-gradient[\s\S]*var\(--ui-gradient-near-white-2\)/);
+  });
 });
