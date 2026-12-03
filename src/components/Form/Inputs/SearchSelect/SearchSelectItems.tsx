@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Keys, MenuItem } from '@blueprintjs/core';
+import { MenuItem } from '@blueprintjs/core';
 import { findIndex, get, isArray, isNil } from 'lodash';
 import VirtualList from 'react-tiny-virtual-list';
 
@@ -12,7 +12,7 @@ interface IProps {
   selection: any;
   multi?: boolean;
   selectDeselectItem: (value: IItem) => void;
-  invokeKeyPress?: number | 'NONE';
+  invokeKeyPress?: string;
   allowNewItem?: boolean;
   onAddNewItem?: () => void;
   search?: string;
@@ -44,19 +44,19 @@ export const SearchSelectItems = (props: IProps) => {
   useEffect(() => {
     if (props.invokeKeyPress !== 'NONE') {
       switch (props.invokeKeyPress) {
-        case Keys.ARROW_DOWN:
+        case 'ArrowDown':
           onKeyDown();
           break;
-        case Keys.ARROW_UP:
+        case 'ArrowUp':
           onKeyUp();
           break;
-        case Keys.DELETE:
+        case 'Delete':
           setIsKeyUpOrDownPressed(false);
           props.allowEmpty && props.multi && setActive(-1);
           props.onKeyPressed && props.onKeyPressed();
 
           break;
-        case Keys.ENTER:
+        case 'Enter':
           if (props.options[active]) {
             props.selectDeselectItem(props.options[active]);
           }

@@ -4,7 +4,6 @@ import {
   Classes as CoreClasses,
   DISPLAYNAME_PREFIX,
   IPopoverProps,
-  Keys,
   Popover as WPopover,
   Position,
   TagInput,
@@ -18,6 +17,7 @@ import {
   QueryList
 } from '@blueprintjs/select';
 import { invoke } from 'lodash';
+import { keyName } from './keyName';
 
 const Popover = WPopover as React.ComponentType<
   React.PropsWithChildren<IPopoverProps>
@@ -107,6 +107,11 @@ export class VMultiSelect<T> extends React.PureComponent<
         onInteraction={this.handlePopoverInteraction}
         popoverClassName={`${Classes.MULTISELECT_POPOVER} ${popoverProps.popoverClassName}`}
         onOpened={this.handlePopoverOpened}
+        content={
+          <div onKeyDown={handleKeyDown} onKeyUp={handleKeyUp}>
+            {listProps.itemList}
+          </div>
+        }
       >
         <div
           onKeyDown={this.getTagInputKeyDownHandler(handleKeyDown)}
@@ -123,9 +128,6 @@ export class VMultiSelect<T> extends React.PureComponent<
             onInputChange={listProps.handleQueryChange}
             values={selectedItems.map(this.props.tagRenderer)}
           />
-        </div>
-        <div onKeyDown={handleKeyDown} onKeyUp={handleKeyUp}>
-          {listProps.itemList}
         </div>
       </Popover>
     );
@@ -168,17 +170,13 @@ export class VMultiSelect<T> extends React.PureComponent<
   private getTagInputKeyDownHandler = (
     handleQueryListKeyDown: React.KeyboardEventHandler<HTMLElement>
   ) => (e: React.KeyboardEvent<HTMLElement>) => {
-    const { which } = e;
+    const key = keyName(e);
 
-    if (which === Keys.ESCAPE || which === Keys.TAB) {
+    if (key === 'Escape' || key === 'Tab') {
       this.input?.blur();
       this.setState({ isOpen: false });
     } else if (
-      !(
-        which === Keys.BACKSPACE ||
-        which === Keys.ARROW_LEFT ||
-        which === Keys.ARROW_RIGHT
-      )
+      !(key === 'Backspace' || key === 'ArrowLeft' || key === 'ArrowRight')
     ) {
       this.setState({ isOpen: true });
     }

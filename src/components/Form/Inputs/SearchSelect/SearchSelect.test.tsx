@@ -112,3 +112,106 @@ describe('SearchSelect gradient', () => {
     expect(allStyles).toMatch(/linear-gradient[\s\S]*var\(--ui-gradient-near-white-2\)/);
   });
 });
+
+describe('SearchSelect keyboard', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  // Browsers send both key and keyCode; each key is cleared 10 ms after it lands.
+  const press = (target: Element, init: object) => {
+    act(() => {
+      fireEvent.keyUp(target, init);
+    });
+    act(() => {
+      jest.advanceTimersByTime(10);
+    });
+  };
+  const arrowDown = { key: 'ArrowDown', keyCode: 40 };
+  const arrowUp = { key: 'ArrowUp', keyCode: 38 };
+  const enter = { key: 'Enter', keyCode: 13 };
+  const del = { key: 'Delete', keyCode: 46 };
+
+  const openByTyping = () => {
+    render(<SearchSelect value={''} options={options} onChange={() => {}} />);
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.change(input, { target: { value: 'a' } });
+    });
+    return input;
+  };
+
+  const activeLabel = () =>
+    document.querySelector('.select-item.bp3-active')?.textContent;
+
+  it('moves through the options with the arrow keys and picks one with Enter', () => {
+    const input = openByTyping();
+
+    press(input, arrowDown);
+    expect(activeLabel()).toBe('Alpha');
+    press(input, arrowDown);
+    expect(activeLabel()).toBe('Bravo');
+    press(input, arrowUp);
+    press(input, arrowUp);
+    expect(activeLabel()).toBe('Charlie');
+
+    press(input, enter);
+    expect(input.value).toBe('Charlie');
+  });
+
+  it('ignores an Enter that commits an input method composition', () => {
+    const input = openByTyping();
+    press(input, arrowDown);
+
+    press(input, { key: 'Enter', keyCode: 229, isComposing: true });
+    press(input, { key: 'Enter', keyCode: 229 });
+
+    expect(input.value).toBe('a');
+    expect(activeLabel()).toBe('Alpha');
+  });
+
+  it('acts on a key whose real key code arrives while composing, as before', () => {
+    const input = openByTyping();
+    press(input, arrowDown);
+
+    press(input, { ...enter, isComposing: true });
+
+    expect(input.value).toBe('Alpha');
+  });
+
+  it('ignores keys it does not handle', () => {
+    const input = openByTyping();
+
+    press(input, { key: 'b', keyCode: 66 });
+    press(input, { key: 'Escape', keyCode: 27 });
+
+    expect(activeLabel()).toBeUndefined();
+    expect(input.value).toBe('a');
+  });
+
+  it('clears the selection with Delete while open', () => {
+    const onChange = jest.fn();
+    render(
+      <SearchSelect
+        value={2}
+        options={options}
+        onChange={onChange}
+        allowEmpty
+      />
+    );
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    expect(input.value).toBe('Bravo');
+    act(() => {
+      fireEvent.click(input);
+    });
+
+    press(input, del);
+
+    expect(onChange).toHaveBeenLastCalledWith('');
+    expect(input.value).toBe('');
+  });
+});
