@@ -26,6 +26,11 @@ interface IVTabPanelProps {
   padding?: string;
 }
 
+// Blueprint names the icon size `size`; null falls back to the default size as `iconSize` did.
+const tabIcon = ({ iconSize, ...iconProps }: IIconTabsPanelProps) => (
+  <Icon style={labelIcon} {...iconProps} size={iconSize ?? undefined} />
+);
+
 export class VTabPanel extends Component<IVTabPanelProps> {
   render() {
     const {
@@ -59,9 +64,9 @@ export class VTabPanel extends Component<IVTabPanelProps> {
         size={size}
         padding={this.props.padding}
       >
-        {icon && typeof icon === 'object' && (
-          <Icon style={labelIcon} {...(icon as IIconTabsPanelProps)} />
-        )}
+        {icon &&
+          typeof icon === 'object' &&
+          tabIcon(icon as IIconTabsPanelProps)}
         {icon && React.isValidElement(icon) && <>{icon}</>}
 
         <StyledSpan>{label}</StyledSpan>

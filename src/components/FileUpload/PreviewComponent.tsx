@@ -46,7 +46,7 @@ const PreviewComponent = (props: PreviewComponentProps) => {
         >
           <Icon
             icon={'eye-off'}
-            iconSize={100}
+            size={100}
             color={'var(--ui-text-subtle-primary)'}
           />
         </div>

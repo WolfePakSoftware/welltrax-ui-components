@@ -66,7 +66,7 @@ export const EmptyData = (props: IEmptyData) => {
   const renderIcon = customerIcon ? (
     customerIcon
   ) : (
-    <Icon icon={icon} iconSize={iconSize} />
+    <Icon icon={icon} size={iconSize} />
   );
 
   return (
