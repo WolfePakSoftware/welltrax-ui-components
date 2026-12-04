@@ -38,7 +38,7 @@ export class VTabsMenu extends Component<ITabsMenuProps, ITabsMenuState> {
                 <Icon
                   style={labelIcon}
                   icon={tab.icon!.icon}
-                  iconSize={tab.icon.iconSize && tab.icon.iconSize}
+                  size={tab.icon.iconSize ?? undefined}
                   color={tab.icon.color && tab.icon.color}
                   intent={tab.icon.intent && tab.icon.intent}
                 />

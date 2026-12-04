@@ -3,7 +3,6 @@ import { cloneDeep, find, isArray, isNil, orderBy, remove } from 'lodash';
 import {
   Classes,
   InputGroup,
-  Keys,
   PopoverInteractionKind,
   Popover as WPopover,
   Tooltip as WTooltip,
@@ -18,6 +17,7 @@ import { SelectSelectionInfo } from './SelectSelectionInfo';
 import { observer, useLocalStore } from 'mobx-react';
 import { SearchSelectStore } from './SearchSelectStore';
 import { StyledUl } from './styled';
+import { keyName } from '../keyName';
 
 const Tooltip = WTooltip as React.ComponentType<
   React.PropsWithChildren<TooltipProps>
@@ -173,7 +173,7 @@ export const SearchSelect = observer((props: IProps) => {
       deselect();
     }
     if (invokeKeyPress !== 'NONE') {
-      if (invokeKeyPress === Keys.DELETE) {
+      if (invokeKeyPress === 'Delete') {
         deselect(true);
         setSearch('');
       }
@@ -312,15 +312,15 @@ export const SearchSelect = observer((props: IProps) => {
   };
 
   const onKeyPress = (e: React.KeyboardEvent<HTMLElement>) => {
-    const { keyCode } = e;
+    const key = keyName(e);
 
     if (
-      keyCode === Keys.ARROW_UP ||
-      keyCode === Keys.ARROW_DOWN ||
-      keyCode === Keys.ENTER ||
-      keyCode === Keys.DELETE
+      key === 'ArrowUp' ||
+      key === 'ArrowDown' ||
+      key === 'Enter' ||
+      key === 'Delete'
     ) {
-      setInvokeKeyPress(keyCode);
+      setInvokeKeyPress(key);
       setTimeout(() => {
         setInvokeKeyPress('NONE');
       }, 10);
@@ -376,6 +376,31 @@ export const SearchSelect = observer((props: IProps) => {
       shouldReturnFocusOnClose={false}
       onClose={onClose}
       onOpened={onOpened}
+      content={
+        <div
+          style={{
+            width: popoverWidth,
+            position: 'relative',
+            maxWidth: 400
+          }}
+          onKeyUpCapture={onKeyPress}
+        >
+          <SearchSelectItems
+            options={options}
+            multi={props.multi}
+            selection={selection}
+            selectDeselectItem={selectDeselectItem}
+            invokeKeyPress={invokeKeyPress}
+            search={search}
+            allowNewItem={!!props.allowNewItem}
+            onAddNewItem={onAddNewItem}
+            allowEmpty={props.allowEmpty}
+            onKeyPressed={handleIsOpen(!props.allowEmpty && !props.multi)}
+            displayAsTree={props.displayAsTree}
+            treeChildIndentWidth={props.treeChildIndentWidth}
+          />
+        </div>
+      }
     >
       <div
         onKeyUpCapture={onKeyPress}
@@ -419,29 +444,6 @@ export const SearchSelect = observer((props: IProps) => {
             value={search}
           />
         </Tooltip>
-      </div>
-      <div
-        style={{
-          width: popoverWidth,
-          position: 'relative',
-          maxWidth: 400
-        }}
-        onKeyUpCapture={onKeyPress}
-      >
-        <SearchSelectItems
-          options={options}
-          multi={props.multi}
-          selection={selection}
-          selectDeselectItem={selectDeselectItem}
-          invokeKeyPress={invokeKeyPress}
-          search={search}
-          allowNewItem={!!props.allowNewItem}
-          onAddNewItem={onAddNewItem}
-          allowEmpty={props.allowEmpty}
-          onKeyPressed={handleIsOpen(!props.allowEmpty && !props.multi)}
-          displayAsTree={props.displayAsTree}
-          treeChildIndentWidth={props.treeChildIndentWidth}
-        />
       </div>
     </Popover>
   );

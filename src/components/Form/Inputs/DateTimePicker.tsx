@@ -258,7 +258,7 @@ export const VDateTimePicker = observer((props: IInputFieldProps) => {
           <Icon
             color={icon.color}
             icon={icon.iconName}
-            iconSize={icon.size || 16}
+            size={icon.size || 16}
           />
         </IconDate>
       );
