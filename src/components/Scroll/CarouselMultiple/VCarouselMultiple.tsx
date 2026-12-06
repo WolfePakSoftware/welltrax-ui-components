@@ -1,6 +1,5 @@
-import React, { PropsWithChildren, useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Icon } from '@blueprintjs/core';
-import ReactResizeDetector from 'react-resize-detector';
 
 import { SliderWrapper } from './style';
 import SlideButton from './components/SlideButton';
@@ -8,10 +7,9 @@ import UseSliding from './components/UseSliding';
 import UseSizeElement from './components/UseSizeElement';
 import SliderContext from './context';
 
-const WReactResizeDetector: PropsWithChildren<any> = ReactResizeDetector;
-
 const Slider = ({ padding, children, isResponsive }: any) => {
   const [resolution, setState] = useState<{ width: number; height: number }>();
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   const { width, elementRef } = UseSizeElement(resolution);
 
@@ -28,14 +26,32 @@ const Slider = ({ padding, children, isResponsive }: any) => {
     elementRef
   };
 
-  const onResize = (width: number, height: number) => {
-    setState({ width, height });
-  };
+  useEffect(() => {
+    const element = wrapperRef.current;
+    if (!element || !element.parentElement) return;
+
+    const observer = new window.ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+        setState((prev) => {
+          if (prev && prev.width === width) {
+            return prev;
+          }
+          return { width, height };
+        });
+      }
+    });
+
+    observer.observe(element.parentElement);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   return (
-    <WReactResizeDetector handleWidth {...{ onResize }}>
-      <SliderContext.Provider value={contextValue}>
-        <SliderWrapper padding={padding}>
+    <SliderContext.Provider value={contextValue}>
+      <SliderWrapper ref={wrapperRef} padding={padding}>
           <div className="slider">
             <div
               ref={containerRef}
@@ -60,8 +76,7 @@ const Slider = ({ padding, children, isResponsive }: any) => {
             />
           )}
         </SliderWrapper>
-      </SliderContext.Provider>
-    </WReactResizeDetector>
+    </SliderContext.Provider>
   );
 };
 
