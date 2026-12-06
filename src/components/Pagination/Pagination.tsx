@@ -27,7 +27,7 @@ const NativeSelect = (props: any) => {
       value={props.value}
       onChange={handleChange}
       options={options}
-      iconProps={{ icon: 'caret-down' }}
+      iconName="caret-down"
     />
   );
 };

@@ -29,7 +29,7 @@ describe('VDateTimePicker Date in and Date out to onChange', () => {
 
     render(<VDateTimePicker dateType="DATE" value={testDate} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('03/10/2026');
   });
 
@@ -38,7 +38,7 @@ describe('VDateTimePicker Date in and Date out to onChange', () => {
 
     render(<VDateTimePicker dateType="DATE" fieldState={fieldState} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('05/05/2026');
   });
 
@@ -64,7 +64,7 @@ describe('VDateTimePicker display format', () => {
 
     render(<VDateTimePicker dateType="DATE" value={testDate} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('12/25/2026');
   });
 
@@ -79,7 +79,7 @@ describe('VDateTimePicker display format', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('2026-12-25');
   });
 
@@ -88,7 +88,7 @@ describe('VDateTimePicker display format', () => {
 
     render(<VDateTimePicker dateType="DATETIME" value={testDate} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('12/25/2026 14:30:45');
   });
 
@@ -103,7 +103,7 @@ describe('VDateTimePicker display format', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('2026-12-25 14:30');
   });
 });
@@ -114,7 +114,7 @@ describe('VDateTimePicker focus and blur callbacks', () => {
 
     render(<VDateTimePicker dateType="DATE" onFocus={onFocus} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
     });
@@ -127,7 +127,7 @@ describe('VDateTimePicker focus and blur callbacks', () => {
 
     render(<VDateTimePicker dateType="DATE" onBlur={onBlur} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
     });
@@ -137,6 +137,39 @@ describe('VDateTimePicker focus and blur callbacks', () => {
 
     expect(onBlur).toHaveBeenCalled();
   });
+
+  it('calls onBlur once with empty field', () => {
+    const onBlur = jest.fn();
+
+    render(<VDateTimePicker dateType="DATE" onBlur={onBlur} />);
+
+    const input = screen.getByRole('combobox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+    });
+    act(() => {
+      fireEvent.blur(input);
+    });
+
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  it('calls onBlur once with a value', () => {
+    const onBlur = jest.fn();
+    const testDate = new Date(2026, 2, 10);
+
+    render(<VDateTimePicker dateType="DATE" value={testDate} onBlur={onBlur} />);
+
+    const input = screen.getByRole('combobox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+    });
+    act(() => {
+      fireEvent.blur(input);
+    });
+
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('VDateTimePicker closeOnSelection behavior', () => {
@@ -145,7 +178,7 @@ describe('VDateTimePicker closeOnSelection behavior', () => {
 
     render(<VDateTimePicker dateType="DATETIME" value={value} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('01/15/2026 10:30:00');
   });
 
@@ -154,7 +187,7 @@ describe('VDateTimePicker closeOnSelection behavior', () => {
 
     render(<VDateTimePicker dateType="DATE" value={value} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('01/15/2026');
   });
 
@@ -186,7 +219,7 @@ describe('VDateTimePicker minDate and maxDate', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('01/20/2026');
   });
 
@@ -202,7 +235,7 @@ describe('VDateTimePicker minDate and maxDate', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     expect(input.value).toBe('01/10/2026');
   });
 });
@@ -228,7 +261,7 @@ describe('VDateTimePicker calendar interaction in DATE mode', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
       fireEvent.click(input);
@@ -238,11 +271,12 @@ describe('VDateTimePicker calendar interaction in DATE mode', () => {
       jest.advanceTimersByTime(400);
     });
 
-    const dayButton = document.querySelector('[aria-label="Mon Jan 22, 2024"]') as HTMLElement;
-    expect(dayButton).toBeInTheDocument();
+    const dayButtons = screen.getAllByRole('gridcell');
+    const day22Button = dayButtons.find((btn) => btn.textContent === '22' && !btn.classList.contains('rdp-day_outside'));
+    expect(day22Button).toBeInTheDocument();
 
     act(() => {
-      fireEvent.click(dayButton);
+      fireEvent.click(day22Button!);
     });
 
     act(() => {
@@ -264,7 +298,7 @@ describe('VDateTimePicker calendar interaction in DATE mode', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
       fireEvent.click(input);
@@ -274,16 +308,17 @@ describe('VDateTimePicker calendar interaction in DATE mode', () => {
       jest.advanceTimersByTime(400);
     });
 
-    const dayButton = document.querySelector('[aria-label="Mon Jan 22, 2024"]') as HTMLElement;
+    const dayButtons = screen.getAllByRole('gridcell');
+    const day22Button = dayButtons.find((btn) => btn.textContent === '22' && !btn.classList.contains('rdp-day_outside'));
     act(() => {
-      fireEvent.click(dayButton);
+      fireEvent.click(day22Button!);
     });
 
     act(() => {
       jest.advanceTimersByTime(400);
     });
 
-    const popover = document.querySelector('.bp3-popover');
+    const popover = document.querySelector('.bp6-popover');
     expect(popover).not.toBeInTheDocument();
   });
 
@@ -299,7 +334,7 @@ describe('VDateTimePicker calendar interaction in DATE mode', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
       fireEvent.click(input);
@@ -309,9 +344,10 @@ describe('VDateTimePicker calendar interaction in DATE mode', () => {
       jest.advanceTimersByTime(400);
     });
 
-    const disabledDay = document.querySelector('[aria-label="Mon Jan 15, 2024"]') as HTMLElement;
-    expect(disabledDay).toHaveAttribute('aria-disabled', 'true');
-    expect(disabledDay?.classList.contains('DayPicker-Day--disabled')).toBe(true);
+    const dayButtons = screen.getAllByRole('gridcell');
+    const day15Button = dayButtons.find((btn) => btn.textContent === '15' && !btn.classList.contains('rdp-day_outside'));
+    expect(day15Button).toHaveAttribute('disabled');
+    expect(day15Button?.classList.contains('rdp-day_disabled')).toBe(true);
   });
 
   it('disables out-of-range days when maxDate is set', () => {
@@ -326,7 +362,7 @@ describe('VDateTimePicker calendar interaction in DATE mode', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
       fireEvent.click(input);
@@ -336,9 +372,10 @@ describe('VDateTimePicker calendar interaction in DATE mode', () => {
       jest.advanceTimersByTime(400);
     });
 
-    const disabledDay = document.querySelector('[aria-label="Mon Jan 29, 2024"]') as HTMLElement;
-    expect(disabledDay).toHaveAttribute('aria-disabled', 'true');
-    expect(disabledDay?.classList.contains('DayPicker-Day--disabled')).toBe(true);
+    const dayButtons = screen.getAllByRole('gridcell');
+    const day29Button = dayButtons.find((btn) => btn.textContent === '29' && !btn.classList.contains('rdp-day_outside'));
+    expect(day29Button).toHaveAttribute('disabled');
+    expect(day29Button?.classList.contains('rdp-day_disabled')).toBe(true);
   });
 });
 
@@ -363,7 +400,7 @@ describe('VDateTimePicker calendar interaction in DATETIME mode', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
       fireEvent.click(input);
@@ -373,11 +410,12 @@ describe('VDateTimePicker calendar interaction in DATETIME mode', () => {
       jest.advanceTimersByTime(400);
     });
 
-    const dayButton = document.querySelector('[aria-label="Mon Jan 22, 2024"]') as HTMLElement;
-    expect(dayButton).toBeInTheDocument();
+    const dayButtons = screen.getAllByRole('gridcell');
+    const day22Button = dayButtons.find((btn) => btn.textContent === '22' && !btn.classList.contains('rdp-day_outside'));
+    expect(day22Button).toBeInTheDocument();
 
     act(() => {
-      fireEvent.click(dayButton);
+      fireEvent.click(day22Button!);
     });
 
     act(() => {
@@ -414,7 +452,7 @@ describe('VDateTimePicker calendar interaction in DATETIME mode', () => {
       />
     );
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
       fireEvent.click(input);
@@ -424,16 +462,17 @@ describe('VDateTimePicker calendar interaction in DATETIME mode', () => {
       jest.advanceTimersByTime(400);
     });
 
-    const dayButton = document.querySelector('[aria-label="Mon Jan 22, 2024"]') as HTMLElement;
+    const dayButtons = screen.getAllByRole('gridcell');
+    const day22Button = dayButtons.find((btn) => btn.textContent === '22' && !btn.classList.contains('rdp-day_outside'));
     act(() => {
-      fireEvent.click(dayButton);
+      fireEvent.click(day22Button!);
     });
 
     act(() => {
       jest.advanceTimersByTime(100);
     });
 
-    const popover = document.querySelector('.bp3-popover');
+    const popover = document.querySelector('.bp6-popover');
     expect(popover).toBeInTheDocument();
   });
 });

@@ -3,6 +3,7 @@
  */
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { Classes } from '@blueprintjs/core';
 import { VSelectField } from './SelectField';
 import { VSelectMultiple } from './SelectMultipleField';
 import { VAutoComplete } from './VAutoComplete';
@@ -63,7 +64,7 @@ describe('VSelectField filtering', () => {
     const button = screen.getByRole('button');
     fireEvent.click(button);
 
-    const input = document.querySelector('.bp3-input') as HTMLInputElement;
+    const input = document.querySelector(`.${Classes.INPUT}`) as HTMLInputElement;
     act(() => {
       fireEvent.change(input, { target: { value: 'bra' } });
     });
@@ -79,7 +80,7 @@ describe('VSelectField filtering', () => {
     const button = screen.getByRole('button');
     fireEvent.click(button);
 
-    const input = document.querySelector('.bp3-input') as HTMLInputElement;
+    const input = document.querySelector(`.${Classes.INPUT}`) as HTMLInputElement;
     act(() => {
       fireEvent.change(input, { target: { value: 'bra' } });
     });
@@ -100,19 +101,19 @@ describe('VSelectField keyboard navigation', () => {
     const button = screen.getByRole('button');
     fireEvent.click(button);
 
-    const input = document.querySelector('.bp3-input') as HTMLInputElement;
+    const input = document.querySelector(`.${Classes.INPUT}`) as HTMLInputElement;
     act(() => {
       fireEvent.keyDown(input, { key: 'ArrowDown', keyCode: 40 });
     });
 
-    const activeItem = document.querySelector('.bp3-menu-item.bp3-active');
+    const activeItem = document.querySelector(`.${Classes.MENU_ITEM}.${Classes.ACTIVE}`);
     expect(activeItem?.textContent).toBe('Alpha');
 
     act(() => {
       fireEvent.keyDown(input, { key: 'ArrowDown', keyCode: 40 });
     });
 
-    const nextActive = document.querySelector('.bp3-menu-item.bp3-active');
+    const nextActive = document.querySelector(`.${Classes.MENU_ITEM}.${Classes.ACTIVE}`);
     expect(nextActive?.textContent).toBe('Bravo');
   });
 });
@@ -184,7 +185,7 @@ describe('VSelectMultiple filtering', () => {
     const button = screen.getByRole('button');
     fireEvent.click(button);
 
-    const input = document.querySelector('.bp3-input') as HTMLInputElement;
+    const input = document.querySelector(`.${Classes.INPUT}`) as HTMLInputElement;
     act(() => {
       fireEvent.change(input, { target: { value: 'cha' } });
     });
@@ -217,7 +218,7 @@ describe('VSelectField Escape key closes popover', () => {
 
     expect(screen.getByText('Alpha')).toBeInTheDocument();
 
-    const input = document.querySelector('.bp3-input') as HTMLInputElement;
+    const input = document.querySelector(`.${Classes.INPUT}`) as HTMLInputElement;
     act(() => {
       fireEvent.keyDown(input, { key: 'Escape', keyCode: 27 });
     });
@@ -289,7 +290,7 @@ describe('VSelectMultiple Escape key closes popover', () => {
 
     expect(screen.getByText('Alpha')).toBeInTheDocument();
 
-    const input = document.querySelector('.bp3-input') as HTMLInputElement;
+    const input = document.querySelector(`.${Classes.INPUT}`) as HTMLInputElement;
     act(() => {
       fireEvent.keyDown(input, { key: 'Escape', keyCode: 27 });
     });
@@ -351,7 +352,7 @@ describe('VAutoComplete typing filters and selection', () => {
 
     render(<VAutoComplete options={autoCompleteOptions} fieldState={fieldState} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
       fireEvent.change(input, { target: { value: 'ban' } });
@@ -367,7 +368,7 @@ describe('VAutoComplete typing filters and selection', () => {
 
     render(<VAutoComplete options={autoCompleteOptions} fieldState={fieldState} />);
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
+    const input = screen.getByRole('combobox') as HTMLInputElement;
     act(() => {
       fireEvent.focus(input);
       fireEvent.change(input, { target: { value: 'ban' } });

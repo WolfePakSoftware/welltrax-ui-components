@@ -6,7 +6,7 @@ import {
   Classes,
   IconName,
   Intent,
-  IPopoverProps,
+  PopoverProps,
   MenuItem
 } from '@blueprintjs/core';
 /** FieldState */
@@ -45,7 +45,7 @@ export interface ISelectFieldProps extends IFieldProps {
   clearValue?: any;
   isLoading?: boolean;
   tipLabel?: string;
-  popoverProps?: IPopoverProps;
+  popoverProps?: PopoverProps;
   resetOnClose?: boolean;
   allowClear?: boolean;
   allowInitialContent?: boolean;
@@ -216,7 +216,6 @@ export class VAutoComplete extends React.Component<ISelectFieldProps, IState> {
               modifiers: {
                 arrow: { enabled: true },
                 flip: { enabled: true },
-                keepTogether: { enabled: true },
                 preventOverflow: { enabled: true }
               },
               ...popoverProps

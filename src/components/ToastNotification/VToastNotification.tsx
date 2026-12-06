@@ -1,4 +1,4 @@
-import { IconName, Toaster } from '@blueprintjs/core';
+import { IconName, OverlayToaster, Toaster } from '@blueprintjs/core';
 import { ToastType } from './types';
 
 export interface IToastNotificationProps {
@@ -12,7 +12,7 @@ export interface IToastNotificationProps {
   noIcon?: boolean;
 }
 
-let notifications: any = undefined;
+let toaster: Promise<Toaster> | undefined = undefined;
 
 export const showToastNotification = (props: IToastNotificationProps) => {
   const {
@@ -46,13 +46,13 @@ export const showToastNotification = (props: IToastNotificationProps) => {
     ...((!noIcon || iconfx !== 'blank') && { icon: iconfx })
   };
 
-  if (!notifications) {
-    notifications = Toaster.create({
+  if (!toaster) {
+    toaster = OverlayToaster.create({
       className,
       canEscapeKeyClear: true,
       position: 'top-right'
     });
   }
 
-  notifications.show(ToastProps);
+  toaster.then(t => t.show(ToastProps));
 };

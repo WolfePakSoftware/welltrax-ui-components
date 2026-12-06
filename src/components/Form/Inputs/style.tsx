@@ -289,7 +289,7 @@ export const StyledPopOverWrapper = styled<PropsWithChildren<any>>(
       font-size: 12px;
       padding: 0 2px;
     }
-    & .${Classes.POPOVER_WRAPPER} {
+    & .${Classes.POPOVER_TARGET} {
       width: 100%;
       & .${Classes.POPOVER_TARGET} {
         width: 100%;
@@ -384,20 +384,20 @@ export const IconDate = styled('div')`
 `;
 
 export const DateInputContainer = styled<PropsWithChildren<any>>(DateInput)`
-  .DayPicker-Day--today {
+  .rdp-day_today {
     background: var(--ui-calendar-today);
   }
-  .DayPicker-Day:hover {
+  .rdp-day:hover {
     background: var(--ui-option-hover) !important;
     color: var(--ui-foreground-on-card) !important;
   }
-  .DayPicker-Day.DayPicker-Day--disabled,
-  .DayPicker-Day.DayPicker-Day--disabled.DayPicker-Day:hover {
+  .rdp-button[disabled],
+  .rdp-button[disabled]:hover {
     background: transparent !important;
     cursor: no-drop !important;
     color: var(--ui-text-disabled-light) !important;
   }
-  .DayPicker-Day {
+  .rdp-day {
     margin: 1px !important;
   }
   @-moz-document url-prefix() {

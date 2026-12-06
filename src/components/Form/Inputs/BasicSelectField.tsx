@@ -1,7 +1,7 @@
 import { observer } from 'mobx-react';
 import * as React from 'react';
 /** Blueprint */
-import { HTMLSelect, IconProps, Intent, OptionProps } from '@blueprintjs/core';
+import { HTMLSelect, IconName, IconProps, Intent, OptionProps } from '@blueprintjs/core';
 /** FieldState */
 import { IFieldProps } from './IFieldProps';
 import { StyledFormGroup } from './style';
@@ -65,6 +65,11 @@ export class VBasicSelectField extends React.Component<IBasicSelectFieldProps> {
       }
     }
 
+    const iconName = icon?.icon;
+    const isValidIconName = typeof iconName === 'string' &&
+      (iconName === 'caret-down' || iconName === 'double-caret-vertical');
+    const { icon: _, ...restIconProps } = icon || {};
+
     return (
       <StyledFormGroup
         margin={margin}
@@ -85,7 +90,8 @@ export class VBasicSelectField extends React.Component<IBasicSelectFieldProps> {
         >
           <HTMLSelect
             options={options}
-            iconProps={icon}
+            iconName={isValidIconName ? (iconName as 'caret-down' | 'double-caret-vertical') : undefined}
+            iconProps={Object.keys(restIconProps).length > 0 ? restIconProps : undefined}
             name={id}
             large={size === 'large'}
             onChange={this.onChange}

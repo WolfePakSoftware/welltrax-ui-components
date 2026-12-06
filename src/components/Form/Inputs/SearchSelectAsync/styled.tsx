@@ -11,7 +11,7 @@ export const VSearchSelectBody = styled.div`
     }
   }
 
-  span.${Classes.POPOVER_WRAPPER} {
+  span.${Classes.POPOVER_TARGET} {
     span.gsi-select-popover {
       width: 100%;
     }

@@ -6,7 +6,7 @@ import {
   PopoverInteractionKind,
   Popover as WPopover,
   Tooltip as WTooltip,
-  IPopoverProps,
+  PopoverProps,
   TooltipProps
 } from '@blueprintjs/core';
 import { Classes as SelectClasses } from '@blueprintjs/select';
@@ -23,7 +23,7 @@ const Tooltip = WTooltip as React.ComponentType<
   React.PropsWithChildren<TooltipProps>
 >;
 const Popover = WPopover as React.ComponentType<
-  React.PropsWithChildren<IPopoverProps>
+  React.PropsWithChildren<PopoverProps>
 >;
 
 type OptionItem = IItem & { additionalSearchText?: string };
@@ -358,7 +358,7 @@ export const SearchSelect = observer((props: IProps) => {
 
   return (
     <Popover
-      targetClassName={'gsi-select-popover'}
+      targetProps={{ className: 'gsi-select-popover' }}
       popoverClassName={`${SelectClasses.SELECT_POPOVER} gsi-select-popover`}
       enforceFocus={false}
       isOpen={isOpen}
@@ -369,7 +369,6 @@ export const SearchSelect = observer((props: IProps) => {
       interactionKind={PopoverInteractionKind.CLICK}
       modifiers={{
         flip: { enabled: true },
-        keepTogether: { enabled: true },
         preventOverflow: { enabled: true }
       }}
       onInteraction={handleInteraction}

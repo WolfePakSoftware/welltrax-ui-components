@@ -3,6 +3,7 @@
  */
 import React, { act } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { Classes } from '@blueprintjs/core';
 import { SearchSelect } from './SearchSelect';
 import { FlexDiv } from './styled';
 import { UIRoles } from '../../../theme/roles';
@@ -146,7 +147,7 @@ describe('SearchSelect keyboard', () => {
   };
 
   const activeLabel = () =>
-    document.querySelector('.select-item.bp3-active')?.textContent;
+    document.querySelector(`.select-item.${Classes.ACTIVE}`)?.textContent;
 
   it('moves through the options with the arrow keys and picks one with Enter', () => {
     const input = openByTyping();

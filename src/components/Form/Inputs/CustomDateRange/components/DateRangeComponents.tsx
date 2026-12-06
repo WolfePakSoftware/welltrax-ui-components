@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import {
   Boundary,
-  IPopoverProps,
+  PopoverProps,
   Popover as WPopover,
   PopoverInteractionKind,
   Position
@@ -19,7 +19,7 @@ import moment from 'moment';
 import { useClickAway } from 'react-use';
 
 const Popover = WPopover as React.ComponentType<
-  React.PropsWithChildren<IPopoverProps>
+  React.PropsWithChildren<PopoverProps>
 >;
 
 export const DateRangeComponents = (props: IDateRange) => {
@@ -132,10 +132,8 @@ export const DateRangeComponents = (props: IDateRange) => {
       usePortal
       position={Position.BOTTOM_LEFT}
       autoFocus={false}
-      modifiers={{
-        preventOverflow: { boundariesElement: 'viewport' },
-        ...popoverProps
-      }}
+      rootBoundary="viewport"
+      {...popoverProps}
       shouldReturnFocusOnClose={false}
       content={
         <div ref={ref}>

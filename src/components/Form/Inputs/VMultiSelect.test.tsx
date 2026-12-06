@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { MenuItem } from '@blueprintjs/core';
+import { Classes, MenuItem } from '@blueprintjs/core';
 import { VMultiSelect } from './VMultiSelect';
 
 const originalCreateRange = document.createRange;
@@ -43,7 +43,7 @@ const renderMultiSelect = () => {
   );
   const input = screen.getByRole('textbox');
   const isOpen = () =>
-    !!container.querySelector('.bp3-popover-target.bp3-popover-open');
+    !!container.querySelector(`.${Classes.POPOVER_TARGET}.${Classes.POPOVER_OPEN}`);
   // Browsers send both key and keyCode (which).
   const press = (key: string, keyCode: number, isComposing = false) =>
     act(() => {
@@ -106,5 +106,53 @@ describe('VMultiSelect keyboard', () => {
     press('Escape', 27, true);
 
     expect(isOpen()).toBe(false);
+  });
+});
+
+describe('VMultiSelect fill prop', () => {
+  it('applies fill class to popover target when fill is true', () => {
+    const { container } = render(
+      <MultiSelect
+        fill={true}
+        items={['Alpha', 'Bravo']}
+        selectedItems={[]}
+        itemRenderer={(item, { handleClick, modifiers }) => (
+          <MenuItem
+            key={item}
+            text={item}
+            active={modifiers.active}
+            onClick={handleClick}
+          />
+        )}
+        tagRenderer={item => item}
+        onItemSelect={() => {}}
+      />
+    );
+
+    const popoverTarget = container.querySelector(`.${Classes.POPOVER_TARGET}`);
+    expect(popoverTarget).toHaveClass(Classes.FILL);
+  });
+
+  it('does not apply fill class when fill is false', () => {
+    const { container } = render(
+      <MultiSelect
+        fill={false}
+        items={['Alpha', 'Bravo']}
+        selectedItems={[]}
+        itemRenderer={(item, { handleClick, modifiers }) => (
+          <MenuItem
+            key={item}
+            text={item}
+            active={modifiers.active}
+            onClick={handleClick}
+          />
+        )}
+        tagRenderer={item => item}
+        onItemSelect={() => {}}
+      />
+    );
+
+    const popoverTarget = container.querySelector(`.${Classes.POPOVER_TARGET}`);
+    expect(popoverTarget).not.toHaveClass(Classes.FILL);
   });
 });

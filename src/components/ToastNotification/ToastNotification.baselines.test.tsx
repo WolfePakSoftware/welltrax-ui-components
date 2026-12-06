@@ -2,7 +2,8 @@
  * @jest-environment jsdom-fourteen
  */
 import React from 'react';
-import { render } from '@testing-library/react';
+import { OverlayToaster } from '@blueprintjs/core';
+import { render, waitFor } from '@testing-library/react';
 import { showToastNotification } from './VToastNotification';
 import { ToastType } from './types';
 
@@ -10,8 +11,16 @@ import { ToastType } from './types';
 // These tests document the API contracts: shared toaster, top-right position, 3000 ms default timeout,
 // type-to-intent and icon mapping, className behavior, dismiss, and post-unmount toasts.
 
+const create = jest.spyOn(OverlayToaster, 'create');
+
 afterEach(() => {
-  document.querySelectorAll('.bp3-toast-container').forEach(el => el.remove());
+  document.querySelectorAll('.bp6-toast-container').forEach(el => el.remove());
+});
+
+// Blueprint 6 renders the toaster with createRoot, so let it finish before jsdom closes.
+afterAll(async () => {
+  const toaster = await create.mock.results[0].value;
+  await waitFor(() => expect(toaster.getToasts()).not.toHaveLength(0));
 });
 
 describe('showToastNotification API baseline', () => {

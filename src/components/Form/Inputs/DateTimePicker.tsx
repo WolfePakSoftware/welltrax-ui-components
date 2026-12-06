@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 /** Blueprint */
-import { Icon, IconName, Intent, IPopoverProps } from '@blueprintjs/core';
+import { Icon, IconName, Intent, PopoverProps } from '@blueprintjs/core';
 import {
   DateFormatProps,
-  DatePickerModifiers,
   TimePicker,
   TimePrecision
 } from '@blueprintjs/datetime';
@@ -12,8 +11,7 @@ import moment from 'moment';
 import 'moment/locale/en-gb';
 import 'moment/locale/es';
 import 'moment/locale/fr';
-import { DayPickerProps } from 'react-day-picker';
-import MomentLocaleUtils from 'react-day-picker/moment';
+import { DayPickerProps, Matcher } from 'react-day-picker';
 import { Validators } from '../Validators';
 import { FormFieldContainer } from './FormFieldContainer';
 import { IFieldProps } from './IFieldProps';
@@ -32,7 +30,7 @@ export interface IInputFieldProps extends IFieldProps {
   dateType: 'DATE' | 'DATETIME' | 'TIME';
   icon?: IIcon;
   format?: string;
-  popoverProps?: IPopoverProps;
+  popoverProps?: PopoverProps;
   dayPickerProps?: DayPickerProps;
   precision?: TimePrecision;
   useAmPm?: boolean;
@@ -81,6 +79,21 @@ const outOfRangeError = (date: any, value: any, type: 'MIN' | 'MAX') => {
   return moment(value).isAfter(moment(date), 'd');
 };
 
+const dateToISO = (date: Date | null): string | null => {
+  if (!date || !moment(date).isValid()) {
+    return null;
+  }
+  return moment(date).toISOString();
+};
+
+const isoToDate = (iso: string | null): Date | null => {
+  if (!iso) {
+    return null;
+  }
+  const date = moment(iso).toDate();
+  return moment(date).isValid() ? date : null;
+};
+
 export const VDateTimePicker = observer((props: IInputFieldProps) => {
   const {
     label,
@@ -113,7 +126,7 @@ export const VDateTimePicker = observer((props: IInputFieldProps) => {
     canClearSelection,
     shortcuts,
     showActionsBar,
-    locale = 'en',
+    locale = 'en-US',
     clearButtonText = 'Clear',
     todayButtonText = 'Today'
   } = props;
@@ -151,9 +164,9 @@ export const VDateTimePicker = observer((props: IInputFieldProps) => {
     setMinTimeCalculate(
       minTime
         ? outOfRangeError(minTime, valueField, 'MIN')
-          ? moment('1/1/1900').toDate()
+          ? new Date(1900, 0, 1)
           : minTime
-        : moment('1/1/1900').toDate()
+        : new Date(1900, 0, 1)
     );
   }, [minTime, valueField]);
 
@@ -161,9 +174,9 @@ export const VDateTimePicker = observer((props: IInputFieldProps) => {
     setMaxTimeCalculate(
       maxTime
         ? outOfRangeError(maxTime, valueField, 'MAX')
-          ? moment('1/1/2100').toDate()
+          ? new Date(2100, 0, 1)
           : maxTime
-        : moment('1/1/2100').toDate()
+        : new Date(2100, 0, 1)
     );
   }, [maxTime, valueField]);
 
@@ -237,6 +250,19 @@ export const VDateTimePicker = observer((props: IInputFieldProps) => {
     }
   };
 
+  const changedDateISO = (isoString: string | null, isUserChange: boolean) => {
+    let date = isoToDate(isoString);
+    if (date && valueField && dateType === 'DATETIME') {
+      const newDate = new Date(date);
+      newDate.setHours(valueField.getHours());
+      newDate.setMinutes(valueField.getMinutes());
+      newDate.setSeconds(valueField.getSeconds());
+      newDate.setMilliseconds(valueField.getMilliseconds());
+      date = newDate;
+    }
+    changedDate(date);
+  };
+
   const onClosed = () => {
     if (!closeOnSelection && !closeOnSelection !== undefined) {
       changeDate(valueField);
@@ -266,7 +292,7 @@ export const VDateTimePicker = observer((props: IInputFieldProps) => {
     return rightElement;
   };
 
-  const modifiers: DatePickerModifiers = { toDateNotSelect };
+  const modifiers: Record<string, Matcher> = { toDateNotSelect };
 
   const closeOnSelection = useMemo(() => {
     if (props.closeOnSelection === undefined && props.dateType === 'DATETIME') {
@@ -299,59 +325,62 @@ export const VDateTimePicker = observer((props: IInputFieldProps) => {
             <span className={'tipLabel'}>{props.tipLabel}</span>
           )}
           {dateType === 'DATETIME' || dateType === 'DATE' ? (
-            <DateInputContainer
-              {...FORMATS()[dateType]}
-              {...{
-                locale,
-                disabled,
-                defaultValue,
-                canClearSelection,
-                closeOnSelection,
-                shortcuts,
-                showActionsBar,
-                modifiers,
-                clearButtonText,
-                todayButtonText
-              }}
-              localeUtils={MomentLocaleUtils}
-              minDate={minTimeCalculate}
-              popoverProps={{
-                shouldReturnFocusOnClose: false,
-                captureDismiss: true,
-                minimal: true,
-                ...popoverProps,
-                onClosed
-              }}
-              maxDate={maxTimeCalculate}
-              onChange={changedDate}
-              value={valueField}
-              timePrecision={dateType === 'DATETIME' ? precision : undefined}
-              rightElement={iconJSX()}
-              dayPickerProps={{
-                fixedWeeks: true,
-                ...dayPickerProps
-              }}
-              timePickerProps={
-                dateType === 'DATETIME' ? { useAmPm } : undefined
-              }
-              inputProps={{
-                inputRef: (element: any) => {
-                  dateRef.current = element;
-                },
-                onFocus: () => {
-                  isFocused.current = true;
-                  if (props.onFocus) {
-                    props.onFocus();
-                  }
-                },
-                onBlur: () => {
+            <div
+              onBlur={(e: any) => {
+                if (e.target === dateRef.current) {
                   isFocused.current = false;
                   if (props.onBlur) {
                     props.onBlur();
                   }
                 }
               }}
-            />
+            >
+              <DateInputContainer
+                {...FORMATS()[dateType]}
+                {...{
+                  locale,
+                  disabled,
+                  canClearSelection,
+                  closeOnSelection,
+                  shortcuts,
+                  showActionsBar,
+                  clearButtonText,
+                  todayButtonText
+                }}
+                minDate={minTimeCalculate}
+                popoverProps={{
+                  shouldReturnFocusOnClose: false,
+                  captureDismiss: true,
+                  minimal: true,
+                  ...popoverProps,
+                  onClosed
+                }}
+                maxDate={maxTimeCalculate}
+                onChange={changedDateISO}
+                value={dateToISO(valueField)}
+                timePrecision={dateType === 'DATETIME' ? precision : undefined}
+                rightElement={iconJSX()}
+                dayPickerProps={{
+                  modifiers,
+                  fixedWeeks: true,
+                  ...dayPickerProps
+                }}
+                timePickerProps={
+                  dateType === 'DATETIME' ? { useAmPm } : undefined
+                }
+                inputProps={{
+                  inputRef: (element: any) => {
+                    dateRef.current = element;
+                  },
+                  onFocus: (e: any) => {
+                    isFocused.current = true;
+                    if (props.onFocus) {
+                      props.onFocus(e);
+                    }
+                  }
+                }}
+              />
+            </div>
           ) : (
             <TimePicker
               value={valueField}
