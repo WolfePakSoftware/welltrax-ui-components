@@ -291,37 +291,33 @@ export const StyledPopOverWrapper = styled<PropsWithChildren<any>>(
     }
     & .${Classes.POPOVER_TARGET} {
       width: 100%;
-      & .${Classes.POPOVER_TARGET} {
-        width: 100%;
-        div {
-          & > button:not(.crossButton) {
-            width: ${(props: IStyledFieldProps) =>
-              props.fixedInputWidthPx
-                ? `${props.fixedInputWidthPx}px`
-                : `100%`};
-            display: flex;
-            justify-content: space-between;
-            &:focus {
-              outline: var(--ui-focus-outline) auto 2px;
-              outline-offset: 2px;
-            }
-            & span.${Classes.BUTTON_TEXT} {
-              overflow: hidden;
-              white-space: nowrap;
-              text-overflow: ellipsis;
-            }
+      // Blueprint 6 drops the div Blueprint 3 put inside the target, so match both.
+      &,
+      div {
+        & > button:not(.crossButton) {
+          width: ${(props: IStyledFieldProps) =>
+            props.fixedInputWidthPx ? `${props.fixedInputWidthPx}px` : `100%`};
+          display: flex;
+          justify-content: space-between;
+          &:focus {
+            outline: var(--ui-focus-outline) auto 2px;
+            outline-offset: 2px;
           }
-          & > .gsi-input-select > input {
-            width: ${(props: IStyledFieldProps) =>
-              props.fixedInputWidthPx
-                ? `${props.fixedInputWidthPx}px`
-                : `100%`};
+          & span.${Classes.BUTTON_TEXT} {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
           }
-          & > .gsi-selection-info{
-            ${(props: IStyledFieldProps) =>
-              props.fixedInputWidthPx &&
-              props.fixedInputWidthPx < 150 &&
-              'display: none'}
+        }
+        & > .gsi-input-select > input {
+          width: ${(props: IStyledFieldProps) =>
+            props.fixedInputWidthPx ? `${props.fixedInputWidthPx}px` : `100%`};
+        }
+        & > .gsi-selection-info {
+          ${(props: IStyledFieldProps) =>
+            props.fixedInputWidthPx &&
+            props.fixedInputWidthPx < 150 &&
+            'display: none'}
         }
       }
     }

@@ -359,6 +359,7 @@ export const VDateTimePicker = observer((props: IInputFieldProps) => {
                 onChange={changedDateISO}
                 value={dateToISO(valueField)}
                 timePrecision={dateType === 'DATETIME' ? precision : undefined}
+                showTimezoneSelect={false}
                 rightElement={iconJSX()}
                 dayPickerProps={{
                   modifiers,

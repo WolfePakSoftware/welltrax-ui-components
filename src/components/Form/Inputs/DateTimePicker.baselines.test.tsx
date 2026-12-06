@@ -3,6 +3,7 @@
  */
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import { Classes as DatetimeClasses } from '@blueprintjs/datetime';
 import { VDateTimePicker } from './DateTimePicker';
 import { FieldState } from 'formstate';
 
@@ -477,3 +478,16 @@ describe('VDateTimePicker calendar interaction in DATETIME mode', () => {
   });
 });
 
+
+describe('VDateTimePicker timezone select', () => {
+  it('does not render timezone select in DATETIME mode', () => {
+    const testDate = new Date(2026, 2, 10, 14, 30);
+
+    const { container } = render(
+      <VDateTimePicker dateType="DATETIME" precision="minute" value={testDate} />
+    );
+
+    // eslint-disable-next-line testing-library/no-node-access -- Blueprint renders it without a role
+    expect(container.querySelector(`.${DatetimeClasses.DATE_INPUT_TIMEZONE_SELECT}`)).toBeNull();
+  });
+});
