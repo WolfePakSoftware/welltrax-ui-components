@@ -194,3 +194,192 @@ describe('VSelectMultiple filtering', () => {
   });
 });
 
+describe('VSelectField Escape key closes popover', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('closes the popover when Escape is pressed', () => {
+    render(<VSelectField options={options} filterable={true} />);
+
+    const button = screen.getByRole('button');
+    act(() => {
+      fireEvent.click(button);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+
+    const input = document.querySelector('.bp3-input') as HTMLInputElement;
+    act(() => {
+      fireEvent.keyDown(input, { key: 'Escape', keyCode: 27 });
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(screen.queryByText('Alpha')).not.toBeInTheDocument();
+  });
+});
+
+describe('VSelectField outside click closes popover', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('closes the popover when clicking outside', () => {
+    render(<VSelectField options={options} filterable={false} />);
+
+    const button = screen.getByRole('button');
+    act(() => {
+      fireEvent.click(button);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+
+    act(() => {
+      fireEvent.mouseDown(document.body);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(screen.queryByText('Alpha')).not.toBeInTheDocument();
+  });
+});
+
+
+describe('VSelectMultiple Escape key closes popover', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('closes the popover when Escape is pressed', () => {
+    render(<VSelectMultiple options={options} filterable={true} />);
+
+    const button = screen.getByRole('button');
+    act(() => {
+      fireEvent.click(button);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+
+    const input = document.querySelector('.bp3-input') as HTMLInputElement;
+    act(() => {
+      fireEvent.keyDown(input, { key: 'Escape', keyCode: 27 });
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(screen.queryByText('Alpha')).not.toBeInTheDocument();
+  });
+});
+
+describe('VSelectMultiple outside click closes popover', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('closes the popover when clicking outside', () => {
+    render(<VSelectMultiple options={options} filterable={false} />);
+
+    const button = screen.getByRole('button');
+    act(() => {
+      fireEvent.click(button);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+
+    act(() => {
+      fireEvent.mouseDown(document.body);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(screen.queryByText('Alpha')).not.toBeInTheDocument();
+  });
+});
+
+
+describe('VAutoComplete typing filters and selection', () => {
+  const autoCompleteOptions = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'banana', label: 'Banana' },
+    { value: 'cherry', label: 'Cherry' },
+    { value: 'date', label: 'Date' }
+  ];
+
+  it('filters suggestions as user types', () => {
+    const fieldState = new FieldState('');
+
+    render(<VAutoComplete options={autoCompleteOptions} fieldState={fieldState} />);
+
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+      fireEvent.change(input, { target: { value: 'ban' } });
+    });
+
+    expect(screen.getByText('Banana')).toBeInTheDocument();
+    expect(screen.queryByText('Apple')).not.toBeInTheDocument();
+    expect(screen.queryByText('Cherry')).not.toBeInTheDocument();
+  });
+
+  it('calls onChange when clicking a suggestion', () => {
+    const fieldState = new FieldState('');
+
+    render(<VAutoComplete options={autoCompleteOptions} fieldState={fieldState} />);
+
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+      fireEvent.change(input, { target: { value: 'ban' } });
+    });
+
+    const item = screen.getByText('Banana');
+    act(() => {
+      fireEvent.click(item);
+    });
+
+    expect(fieldState.value).toBe('banana');
+  });
+
+});
+

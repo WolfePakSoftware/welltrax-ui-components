@@ -2,7 +2,7 @@
  * @jest-environment jsdom-fourteen
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { VDateRangePicker } from './DateRange';
 import { VCustomDateTimePicker } from './CustomDateRange';
 import { DateRange } from '@blueprintjs/datetime';
@@ -148,3 +148,4 @@ describe('VCustomDateTimePicker shortcuts', () => {
     expect(inputs.length).toBeGreaterThanOrEqual(2);
   });
 });
+

@@ -206,3 +206,235 @@ describe('VDateTimePicker minDate and maxDate', () => {
     expect(input.value).toBe('01/10/2026');
   });
 });
+
+describe('VDateTimePicker calendar interaction in DATE mode', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('opens calendar popover and clicking a day calls onChange with Date', () => {
+    const onChange = jest.fn();
+    const testDate = new Date(2024, 0, 15);
+
+    render(
+      <VDateTimePicker
+        dateType="DATE"
+        value={testDate}
+        onChange={onChange}
+      />
+    );
+
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+      fireEvent.click(input);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    const dayButton = document.querySelector('[aria-label="Mon Jan 22, 2024"]') as HTMLElement;
+    expect(dayButton).toBeInTheDocument();
+
+    act(() => {
+      fireEvent.click(dayButton);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(onChange).toHaveBeenCalledWith(new Date(2024, 0, 22));
+  });
+
+  it('closes popover after selecting a day in DATE mode', () => {
+    const onChange = jest.fn();
+    const testDate = new Date(2024, 0, 15);
+
+    render(
+      <VDateTimePicker
+        dateType="DATE"
+        value={testDate}
+        onChange={onChange}
+      />
+    );
+
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+      fireEvent.click(input);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    const dayButton = document.querySelector('[aria-label="Mon Jan 22, 2024"]') as HTMLElement;
+    act(() => {
+      fireEvent.click(dayButton);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    const popover = document.querySelector('.bp3-popover');
+    expect(popover).not.toBeInTheDocument();
+  });
+
+  it('disables out-of-range days when minDate is set', () => {
+    const minDate = new Date(2024, 0, 20);
+    const testDate = new Date(2024, 0, 25);
+
+    render(
+      <VDateTimePicker
+        dateType="DATE"
+        value={testDate}
+        minTime={minDate}
+      />
+    );
+
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+      fireEvent.click(input);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    const disabledDay = document.querySelector('[aria-label="Mon Jan 15, 2024"]') as HTMLElement;
+    expect(disabledDay).toHaveAttribute('aria-disabled', 'true');
+    expect(disabledDay?.classList.contains('DayPicker-Day--disabled')).toBe(true);
+  });
+
+  it('disables out-of-range days when maxDate is set', () => {
+    const maxDate = new Date(2024, 0, 20);
+    const testDate = new Date(2024, 0, 15);
+
+    render(
+      <VDateTimePicker
+        dateType="DATE"
+        value={testDate}
+        maxTime={maxDate}
+      />
+    );
+
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+      fireEvent.click(input);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    const disabledDay = document.querySelector('[aria-label="Mon Jan 29, 2024"]') as HTMLElement;
+    expect(disabledDay).toHaveAttribute('aria-disabled', 'true');
+    expect(disabledDay?.classList.contains('DayPicker-Day--disabled')).toBe(true);
+  });
+});
+
+describe('VDateTimePicker calendar interaction in DATETIME mode', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('opens calendar and clicking a day then closing calls onChange with Date preserving time', () => {
+    const onChange = jest.fn();
+    const testDate = new Date(2024, 0, 15, 14, 30, 45);
+
+    render(
+      <VDateTimePicker
+        dateType="DATETIME"
+        value={testDate}
+        onChange={onChange}
+      />
+    );
+
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+      fireEvent.click(input);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    const dayButton = document.querySelector('[aria-label="Mon Jan 22, 2024"]') as HTMLElement;
+    expect(dayButton).toBeInTheDocument();
+
+    act(() => {
+      fireEvent.click(dayButton);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(100);
+    });
+
+    act(() => {
+      fireEvent.mouseDown(document.body);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    expect(onChange).toHaveBeenCalled();
+    const receivedDate = onChange.mock.calls[0][0];
+    expect(receivedDate.getFullYear()).toBe(2024);
+    expect(receivedDate.getMonth()).toBe(0);
+    expect(receivedDate.getDate()).toBe(22);
+    expect(receivedDate.getHours()).toBe(14);
+    expect(receivedDate.getMinutes()).toBe(30);
+    expect(receivedDate.getSeconds()).toBe(45);
+  });
+
+  it('keeps popover open after selecting a day in DATETIME mode', () => {
+    const onChange = jest.fn();
+    const testDate = new Date(2024, 0, 15, 14, 30, 0);
+
+    render(
+      <VDateTimePicker
+        dateType="DATETIME"
+        value={testDate}
+        onChange={onChange}
+      />
+    );
+
+    const input = screen.getByRole('textbox') as HTMLInputElement;
+    act(() => {
+      fireEvent.focus(input);
+      fireEvent.click(input);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(400);
+    });
+
+    const dayButton = document.querySelector('[aria-label="Mon Jan 22, 2024"]') as HTMLElement;
+    act(() => {
+      fireEvent.click(dayButton);
+    });
+
+    act(() => {
+      jest.advanceTimersByTime(100);
+    });
+
+    const popover = document.querySelector('.bp3-popover');
+    expect(popover).toBeInTheDocument();
+  });
+});
+

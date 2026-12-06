@@ -169,3 +169,4 @@ describe('VColorPicker popover position', () => {
     ).not.toThrow();
   });
 });
+
