@@ -23,7 +23,7 @@ import { IFieldProps } from './IFieldProps';
 import { StyledPopOverWrapper } from './style';
 import { FormFieldContainer } from './FormFieldContainer';
 import { Validators } from '../Validators';
-import { computed, observable } from 'mobx';
+import { observable } from 'mobx';
 import { observeDecorators } from '../observeDecorators';
 import styled from 'styled-components';
 import { NoFocusMenu } from '../../SelectionList/style';
@@ -132,17 +132,6 @@ export class VAutoComplete extends React.Component<ISelectFieldProps, IState> {
   };
 
   renderInputValue = (item: IItem) => item.label;
-
-  @computed
-  get valueField() {
-    if (this.props.fieldState) {
-      return this.props.fieldState.value || '';
-    }
-    if (this.props.value) {
-      return this.props.value;
-    }
-    return '';
-  }
 
   public render() {
     const {

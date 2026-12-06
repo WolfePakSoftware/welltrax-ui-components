@@ -105,7 +105,6 @@ export class VBasicSliderField extends React.Component<ISliderFieldProps> {
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState && isNumber(this.props.fieldState.value)) {
       return this.props.fieldState.value;

@@ -144,7 +144,6 @@ export class VTextAreaField extends React.Component<
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       return this.props.fieldState.value || '';

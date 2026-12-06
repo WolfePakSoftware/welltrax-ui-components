@@ -112,7 +112,6 @@ export class VSwitchField extends React.Component<ISwitchFieldProps> {
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       return this.props.fieldState.value || false;

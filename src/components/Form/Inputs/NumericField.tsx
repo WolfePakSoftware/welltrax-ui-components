@@ -164,7 +164,6 @@ export class VNumericField extends React.Component<INumericFieldProps> {
     return false;
   };
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       return isNumber(Number(this.props.fieldState.value)) &&

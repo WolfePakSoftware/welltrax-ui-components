@@ -101,7 +101,6 @@ export class VRadioGroupField extends React.Component<IRadioButtonFieldProps> {
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       return this.props.fieldState.value || '';
