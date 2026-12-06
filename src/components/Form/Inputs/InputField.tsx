@@ -155,7 +155,6 @@ export class VInputField extends React.Component<IInputFieldProps, IState> {
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       return this.props.fieldState.value || '';
