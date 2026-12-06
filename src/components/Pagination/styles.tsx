@@ -2,7 +2,6 @@ import Pagination from 'rc-pagination';
 import { PropsWithChildren } from 'react';
 import styled from 'styled-components';
 import 'rc-pagination/assets/index.css';
-import 'rc-select/assets/index.css';
 import { IPagination } from './types';
 
 function getPosition(position: 'start' | 'center' | 'end') {
@@ -89,20 +88,26 @@ export const PaginationStyled = styled<PropsWithChildren<any>>(Pagination)`
   .rc-pagination-options-quick-jumper button,
   .rc-pagination-simple .rc-pagination-simple-pager input,
   .rc-pagination-simple .rc-pagination-simple-pager button,
-  .rc-select-selection {
+  select {
     border-radius: 4px;
   }
 
-  /*SELECT*/
-  li.rc-select-dropdown-menu-item-active {
-    background-color: ${buttonColor};
+  select {
+    height: 28px;
+    padding: 0 20px 0 8px;
+    font-size: 12px;
+    font-family: 'Museo Sans 300', sans-serif;
+    font-weight: 400;
+    /* The footer's own text color; today's lighter gray read as disabled. */
+    color: inherit;
+    border-radius: 4px;
   }
 
-  .rc-select-focused .rc-select-selection,
-  .rc-select-enabled .rc-select-selection:hover {
+  select:hover {
     border-color: ${buttonColor};
   }
-  .rc-select-enabled .rc-select-selection:active {
+
+  select:focus {
     border-color: ${buttonColor};
   }
 `;
