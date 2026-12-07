@@ -13,6 +13,21 @@ interface IProps {
   allowEmpty?: boolean;
 }
 
+// Blueprint 3 Icon returned an element icon as is; Blueprint 6 would give it the caret's tag classes.
+const Caret = ({
+  disabled,
+  rightIcon
+}: Pick<IProps, 'disabled' | 'rightIcon'>) =>
+  React.isValidElement(rightIcon) ? (
+    rightIcon
+  ) : (
+    <CarretIcon
+      disabled={disabled}
+      className={`${Classes.TAG}  ${Classes.MINIMAL} gsi-selection-caret`}
+      icon={rightIcon ?? 'chevron-down'}
+    />
+  );
+
 export const SelectSelectionInfo = (props: IProps) => {
   const getSelectionLabels = () => {
     if (props.count > 0) {
@@ -28,11 +43,7 @@ export const SelectSelectionInfo = (props: IProps) => {
               onClick={() => !props.disabled && props.deselectAllItems()}
             />
           </span>
-          <CarretIcon
-            disabled={props.disabled}
-            className={`${Classes.TAG}  ${Classes.MINIMAL} gsi-selection-caret`}
-            icon={props?.rightIcon ?? 'chevron-down'}
-          />
+          <Caret disabled={props.disabled} rightIcon={props.rightIcon} />
         </FlexDiv>
       );
     }
@@ -49,11 +60,7 @@ export const SelectSelectionInfo = (props: IProps) => {
               onClick={() => !props.disabled && props.deselectAllItems()}
             />
           </span>
-          <CarretIcon
-            disabled={props.disabled}
-            className={`${Classes.TAG}  ${Classes.MINIMAL} gsi-selection-caret`}
-            icon={props?.rightIcon ?? 'chevron-down'}
-          />
+          <Caret disabled={props.disabled} rightIcon={props.rightIcon} />
         </FlexDiv>
       );
     }
@@ -65,19 +72,11 @@ export const SelectSelectionInfo = (props: IProps) => {
         >
           No Selection
         </span>
-        <CarretIcon
-          disabled={props.disabled}
-          className={`${Classes.TAG}  ${Classes.MINIMAL} gsi-selection-caret`}
-          icon={props?.rightIcon ?? 'chevron-down'}
-        />
+        <Caret disabled={props.disabled} rightIcon={props.rightIcon} />
       </FlexDiv>
     ) : (
       <FlexDiv disabled={props.disabled}>
-        <CarretIcon
-          disabled={props.disabled}
-          className={`${Classes.TAG}  ${Classes.MINIMAL} gsi-selection-caret`}
-          icon={props?.rightIcon ?? 'chevron-down'}
-        />
+        <Caret disabled={props.disabled} rightIcon={props.rightIcon} />
       </FlexDiv>
     );
   };

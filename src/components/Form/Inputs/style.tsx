@@ -32,7 +32,10 @@ export const layerInPercent = (layer: ILayer): any => {
   };
 };
 
-export const StyledFormGroup = styled<PropsWithChildren<any>>(FormGroup)`
+// Blueprint 3 FormGroup ignored `fill`; Blueprint 6 turns it into width: 100%, so keep it for the styles only.
+export const StyledFormGroup = styled<PropsWithChildren<any>>(
+  FormGroup
+).withConfig({ shouldForwardProp: prop => prop !== 'fill' })`
   margin: ${(props: IStyledFieldProps) =>
     props.margin ? `${props.margin} !important` : '0 0 15px'};
   ${(props: IStyledFieldProps) => {

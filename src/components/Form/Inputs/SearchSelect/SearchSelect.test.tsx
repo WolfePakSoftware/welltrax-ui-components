@@ -3,9 +3,10 @@
  */
 import React, { act } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { Classes } from '@blueprintjs/core';
+import { Classes, Icon } from '@blueprintjs/core';
 import { SearchSelect } from './SearchSelect';
 import { FlexDiv } from './styled';
+import { SelectSelectionInfo } from './SelectSelectionInfo';
 import { UIRoles } from '../../../theme/roles';
 
 const options = [
@@ -214,5 +215,34 @@ describe('SearchSelect keyboard', () => {
 
     expect(onChange).toHaveBeenLastCalledWith('');
     expect(input.value).toBe('');
+  });
+});
+
+describe('SelectSelectionInfo right icon', () => {
+  const info = (rightIcon?: any) =>
+    render(
+      <SelectSelectionInfo
+        count={0}
+        deselectAllItems={() => {}}
+        multi={false}
+        disabled
+        rightIcon={rightIcon}
+      />
+    ).container;
+
+  it('renders an element icon as given, without the caret tag classes', () => {
+    const icon = info(<Icon icon="search" />).querySelector(`.${Classes.ICON}`);
+    expect(icon).toHaveClass(`${Classes.ICON}-search`);
+    expect(icon).not.toHaveClass(Classes.TAG);
+    expect(icon).not.toHaveClass('gsi-selection-caret');
+  });
+
+  it('styles a named icon as the caret', () => {
+    const icon = info('search').querySelector(`.${Classes.ICON}`);
+    expect(icon).toHaveClass(
+      Classes.TAG,
+      Classes.MINIMAL,
+      'gsi-selection-caret'
+    );
   });
 });
