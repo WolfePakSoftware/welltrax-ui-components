@@ -309,6 +309,8 @@ export const StyledPopOverWrapper = styled<PropsWithChildren<any>>(
             text-overflow: ellipsis;
           }
         }
+      }
+      div {
         & > .gsi-input-select > input {
           width: ${(props: IStyledFieldProps) =>
             props.fixedInputWidthPx ? `${props.fixedInputWidthPx}px` : `100%`};
