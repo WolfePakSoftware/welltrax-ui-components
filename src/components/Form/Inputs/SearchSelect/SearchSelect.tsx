@@ -367,6 +367,8 @@ export const SearchSelect = observer((props: IProps) => {
       captureDismiss={true}
       minimal={props.popoverMinimal}
       interactionKind={PopoverInteractionKind.CLICK}
+      // Below the field as on Blueprint 3; Blueprint 6's default "auto" opens it beside narrow fields.
+      placement="bottom"
       modifiers={{
         flip: { enabled: true },
         preventOverflow: { enabled: true }
