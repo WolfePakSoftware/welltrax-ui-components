@@ -12,7 +12,7 @@
   ],
   "dependencies": {
     "@blueprintjs/select": "3.19.1",
-    "@hello-pangea/dnd": "16.6.0",
+    "@hello-pangea/dnd": "18.0.1",
     "@types/react-outside-click-handler": "^1.2.0",
     "@types/react-text-mask": "^5.4.11",
     "@typescript-eslint/parser": "^2.3.3",
@@ -31,7 +31,7 @@
     "react-scrollbars-custom": "^4.0.20",
     "react-text-mask": "^5.4.3",
     "react-tiny-virtual-list": "^2.2.0",
-    "react-use": "13.26.4",
+    "react-use": "17.6.1",
     "text-mask-addons": "^3.8.0",
     "validator": "^13.15.35"
   },
@@ -196,12 +196,12 @@
     ],
     "testEnvironment": "jest-environment-jsdom-fourteen",
     "transform": {
-      "^.+\\.(js|jsx|ts|tsx)$": "<rootDir>/node_modules/babel-jest",
+      "^.+\\.(js|jsx|ts|tsx|cjs)$": "<rootDir>/node_modules/babel-jest",
       "^.+\\.css$": "<rootDir>/config/jest/cssTransform.js",
-      "^(?!.*\\.(js|jsx|ts|tsx|css|json)$)": "<rootDir>/config/jest/fileTransform.js"
+      "^(?!.*\\.(js|jsx|ts|tsx|cjs|css|json)$)": "<rootDir>/config/jest/fileTransform.js"
     },
     "transformIgnorePatterns": [
-      "[/\\\\]node_modules[/\\\\].+\\.(js|jsx|ts|tsx)$",
+      "[/\\\\]node_modules[/\\\\].+\\.(js|jsx|ts|tsx|cjs)$",
       "^.+\\.module\\.(css|sass|scss)$"
     ],
     "modulePaths": [],
@@ -212,6 +212,7 @@
     "moduleFileExtensions": [
       "web.js",
       "js",
+      "cjs",
       "web.ts",
       "ts",
       "web.tsx",
