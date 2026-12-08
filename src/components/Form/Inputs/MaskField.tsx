@@ -136,7 +136,6 @@ export class VMaskField extends React.Component<IMaskInputProps> {
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       return this.props.fieldState.value || '';

@@ -481,7 +481,6 @@ export class VSelectField extends React.Component<ISelectFieldProps, IState> {
     this.setState({ query: '' });
   };
 
-  @computed
   get fieldText() {
     let fValue = '';
     if (this.props.fieldState) {

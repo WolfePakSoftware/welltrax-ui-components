@@ -106,7 +106,6 @@ export class VCheckboxField extends React.Component<ICheckBoxFieldProps> {
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       return this.props.fieldState.value || false;

@@ -202,7 +202,6 @@ export class VTagInputField extends React.Component<ITagFieldProps> {
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState && isArray(this.props.fieldState.value)) {
       return this.props.fieldState.value;

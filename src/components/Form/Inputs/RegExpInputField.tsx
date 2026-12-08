@@ -158,7 +158,6 @@ export class VRegExpInputField extends React.Component<
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       if (this.props.regExp.test(this.props.fieldState.value)) {

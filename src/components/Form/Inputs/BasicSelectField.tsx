@@ -102,7 +102,6 @@ export class VBasicSelectField extends React.Component<IBasicSelectFieldProps> {
     );
   }
 
-  @computed
   get valueField() {
     if (this.props.fieldState) {
       return this.props.fieldState.value;
