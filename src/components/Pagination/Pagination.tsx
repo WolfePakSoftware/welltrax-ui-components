@@ -8,10 +8,8 @@ export const RCPagination = (props: IPagination) => {
   const [local, setLocal] = useState({});
 
   useEffect(() => {
-    (async () =>
-      setLocal(
-        await import(`rc-pagination/lib/locale/${props.local || 'en_US'}`)
-      ))();
+    // A require keeps the path visible to the app's bundler; TypeScript 5 moves an import() path into a variable.
+    setLocal(require(`rc-pagination/lib/locale/${props.local || 'en_US'}`));
   }, []);
 
   return (
