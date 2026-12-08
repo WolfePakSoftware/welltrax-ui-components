@@ -66,4 +66,11 @@ describe('UI Roles exact values', () => {
       expect(value).toBe('#313b4345');
     });
   });
+
+  describe('Pagination active role follows theme header', () => {
+    it('should have --ui-pagination-active use var(--wt-header, #396faa)', () => {
+      const value = extractRoleValue(rolesContent, 'ui-pagination-active');
+      expect(value).toBe('var(--wt-header, #396faa)');
+    });
+  });
 });

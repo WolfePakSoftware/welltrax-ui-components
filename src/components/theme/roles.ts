@@ -41,7 +41,7 @@ export const UIRoles = createGlobalStyle`
     --ui-shadow: #10161a33;
 
     /* Active/background roles */
-    --ui-pagination-active: #396faa;
+    --ui-pagination-active: var(--wt-header, #396faa);
     --ui-steps-active: #137cbd;
     --ui-dnd-background: #eae8e8;
     --ui-muted-neutral-light: #e8e8e8;
