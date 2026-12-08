@@ -1,8 +1,38 @@
-import { Icon } from '@blueprintjs/core';
+import { HTMLSelect, Icon } from '@blueprintjs/core';
 import React, { useEffect, useState } from 'react';
 import { IPagination } from './types';
 import { PaginationStyled } from './styles';
-import Select from 'rc-select';
+
+const NativeSelect = (props: any) => {
+  const options = React.Children.map(props.children, (child: any) => {
+    if (child && child.props) {
+      return {
+        label: child.props.children,
+        value: child.props.value,
+      };
+    }
+    return null;
+  }).filter(Boolean);
+
+  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    if (props.onChange) {
+      props.onChange(event.target.value);
+    }
+  };
+
+  return (
+    <HTMLSelect
+      disabled={props.disabled}
+      className={props.className}
+      value={props.value}
+      onChange={handleChange}
+      options={options}
+      iconProps={{ icon: 'caret-down' }}
+    />
+  );
+};
+
+NativeSelect.Option = ({ children, value }: any) => null;
 
 export const RCPagination = (props: IPagination) => {
   const [local, setLocal] = useState({});
@@ -16,7 +46,7 @@ export const RCPagination = (props: IPagination) => {
     <PaginationStyled
       disabled={props.disabled}
       showSizeChanger={props.total === 0 ? false : props.showSizeChanger}
-      selectComponentClass={Select as any}
+      selectComponentClass={NativeSelect as any}
       locale={local}
       {...props}
       nextIcon={
