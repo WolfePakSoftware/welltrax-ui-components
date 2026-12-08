@@ -253,7 +253,10 @@ export const DragAndDropList = observer((props: IDragAndDropListProps) => {
                   headerBackgroundColor={value.headerBackgroundColor}
                 >
                   {(value.loading && (
-                    <DragListSpinnerContainer>
+                    <DragListSpinnerContainer
+                      ref={provided.innerRef}
+                      {...provided.droppableProps}
+                    >
                       <VSpinner size={100} />
                     </DragListSpinnerContainer>
                   )) || (

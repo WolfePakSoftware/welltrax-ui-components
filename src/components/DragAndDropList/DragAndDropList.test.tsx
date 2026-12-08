@@ -115,3 +115,28 @@ it('switches from loading to loaded and shows items', () => {
   expect(getByText('Item Two')).toBeInTheDocument();
   expect(container.querySelector('.bp3-spinner')).not.toBeInTheDocument();
 });
+
+it('attaches drag and drop ref while loading', () => {
+  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+  const loadingLists: IDNDList[] = [
+    {
+      id: 'ref-test-list',
+      label: 'Ref Test List',
+      list: [
+        { value: 'item1', label: 'Item One' },
+        { value: 'item2', label: 'Item Two' }
+      ],
+      loading: true
+    }
+  ];
+  render(<DragAndDropList list={loadingLists} />);
+
+  const innerRefErrors = consoleErrorSpy.mock.calls.filter((call: any[]) =>
+    call.some((arg: any) =>
+      typeof arg === 'string' && arg.includes('provided.innerRef has not been provided')
+    )
+  );
+  expect(innerRefErrors).toHaveLength(0);
+
+  consoleErrorSpy.mockRestore();
+});
