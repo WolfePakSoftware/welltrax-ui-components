@@ -164,6 +164,7 @@ export const VTabsPanel = (props: ITabsPanelProps) => {
         >
           {props.tabList.map(tab => (
             <div
+              key={tab.key}
               // @ts-ignore
               style={getStyle(tab.key === state.active)}
             >
