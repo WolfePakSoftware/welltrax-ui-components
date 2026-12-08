@@ -9,3 +9,9 @@ document.body.appendChild(uiRolesContainer);
 flushSync(() =>
   createRoot(uiRolesContainer).render(React.createElement(UIRoles))
 );
+
+global.window.ResizeObserver = jest.fn().mockImplementation(() => ({
+  observe: jest.fn(),
+  disconnect: jest.fn(),
+  unobserve: jest.fn()
+}));
