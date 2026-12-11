@@ -42,3 +42,101 @@ it('reorders a field with the keyboard and reports the move', () => {
     })
   );
 });
+
+it('shows spinner when loading and hides items', () => {
+  const loadingLists: IDNDList[] = [
+    {
+      id: 'loading-list',
+      label: 'Loading List',
+      list: [
+        { value: 'item1', label: 'Item One' },
+        { value: 'item2', label: 'Item Two' }
+      ],
+      loading: true
+    }
+  ];
+  const { container, queryByText } = render(<DragAndDropList list={loadingLists} />);
+  const spinner = container.querySelector('.bp3-spinner');
+  expect(spinner).toBeInTheDocument();
+  expect(queryByText('Item One')).not.toBeInTheDocument();
+  expect(queryByText('Item Two')).not.toBeInTheDocument();
+});
+
+it('shows items when not loading', () => {
+  const loadedLists: IDNDList[] = [
+    {
+      id: 'loaded-list',
+      label: 'Loaded List',
+      list: [
+        { value: 'item1', label: 'Item One' },
+        { value: 'item2', label: 'Item Two' }
+      ],
+      loading: false
+    }
+  ];
+  const { getByText, container } = render(<DragAndDropList list={loadedLists} />);
+  expect(getByText('Item One')).toBeInTheDocument();
+  expect(getByText('Item Two')).toBeInTheDocument();
+  const spinner = container.querySelector('.bp3-spinner');
+  expect(spinner).not.toBeInTheDocument();
+});
+
+it('switches from loading to loaded and shows items', () => {
+  const loadingLists: IDNDList[] = [
+    {
+      id: 'switching-list',
+      label: 'Switching List',
+      list: [
+        { value: 'item1', label: 'Item One' },
+        { value: 'item2', label: 'Item Two' }
+      ],
+      loading: true
+    }
+  ];
+  const { rerender, container, queryByText, getByText } = render(
+    <DragAndDropList list={loadingLists} />
+  );
+  expect(container.querySelector('.bp3-spinner')).toBeInTheDocument();
+  expect(queryByText('Item One')).not.toBeInTheDocument();
+
+  const loadedLists: IDNDList[] = [
+    {
+      id: 'switching-list',
+      label: 'Switching List',
+      list: [
+        { value: 'item1', label: 'Item One' },
+        { value: 'item2', label: 'Item Two' }
+      ],
+      loading: false
+    }
+  ];
+  rerender(<DragAndDropList list={loadedLists} />);
+  expect(getByText('Item One')).toBeInTheDocument();
+  expect(getByText('Item Two')).toBeInTheDocument();
+  expect(container.querySelector('.bp3-spinner')).not.toBeInTheDocument();
+});
+
+it('attaches drag and drop ref while loading', () => {
+  const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+  const loadingLists: IDNDList[] = [
+    {
+      id: 'ref-test-list',
+      label: 'Ref Test List',
+      list: [
+        { value: 'item1', label: 'Item One' },
+        { value: 'item2', label: 'Item Two' }
+      ],
+      loading: true
+    }
+  ];
+  render(<DragAndDropList list={loadingLists} />);
+
+  const innerRefErrors = consoleErrorSpy.mock.calls.filter((call: any[]) =>
+    call.some((arg: any) =>
+      typeof arg === 'string' && arg.includes('provided.innerRef has not been provided')
+    )
+  );
+  expect(innerRefErrors).toHaveLength(0);
+
+  consoleErrorSpy.mockRestore();
+});
