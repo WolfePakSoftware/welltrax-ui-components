@@ -32,7 +32,10 @@ export const layerInPercent = (layer: ILayer): any => {
   };
 };
 
-export const StyledFormGroup = styled<PropsWithChildren<any>>(FormGroup)`
+// Blueprint 3 FormGroup ignored `fill`; Blueprint 6 turns it into width: 100%, so keep it for the styles only.
+export const StyledFormGroup = styled<PropsWithChildren<any>>(
+  FormGroup
+).withConfig({ shouldForwardProp: prop => prop !== 'fill' })`
   margin: ${(props: IStyledFieldProps) =>
     props.margin ? `${props.margin} !important` : '0 0 15px'};
   ${(props: IStyledFieldProps) => {
@@ -289,39 +292,37 @@ export const StyledPopOverWrapper = styled<PropsWithChildren<any>>(
       font-size: 12px;
       padding: 0 2px;
     }
-    & .${Classes.POPOVER_WRAPPER} {
+    & .${Classes.POPOVER_TARGET} {
       width: 100%;
-      & .${Classes.POPOVER_TARGET} {
-        width: 100%;
-        div {
-          & > button:not(.crossButton) {
-            width: ${(props: IStyledFieldProps) =>
-              props.fixedInputWidthPx
-                ? `${props.fixedInputWidthPx}px`
-                : `100%`};
-            display: flex;
-            justify-content: space-between;
-            &:focus {
-              outline: var(--ui-focus-outline) auto 2px;
-              outline-offset: 2px;
-            }
-            & span.${Classes.BUTTON_TEXT} {
-              overflow: hidden;
-              white-space: nowrap;
-              text-overflow: ellipsis;
-            }
+      // Blueprint 6 drops the div Blueprint 3 put inside the target, so match both.
+      &,
+      div {
+        & > button:not(.crossButton) {
+          width: ${(props: IStyledFieldProps) =>
+            props.fixedInputWidthPx ? `${props.fixedInputWidthPx}px` : `100%`};
+          display: flex;
+          justify-content: space-between;
+          &:focus {
+            outline: var(--ui-focus-outline) auto 2px;
+            outline-offset: 2px;
           }
-          & > .gsi-input-select > input {
-            width: ${(props: IStyledFieldProps) =>
-              props.fixedInputWidthPx
-                ? `${props.fixedInputWidthPx}px`
-                : `100%`};
+          & span.${Classes.BUTTON_TEXT} {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
           }
-          & > .gsi-selection-info{
-            ${(props: IStyledFieldProps) =>
-              props.fixedInputWidthPx &&
-              props.fixedInputWidthPx < 150 &&
-              'display: none'}
+        }
+      }
+      div {
+        & > .gsi-input-select > input {
+          width: ${(props: IStyledFieldProps) =>
+            props.fixedInputWidthPx ? `${props.fixedInputWidthPx}px` : `100%`};
+        }
+        & > .gsi-selection-info {
+          ${(props: IStyledFieldProps) =>
+            props.fixedInputWidthPx &&
+            props.fixedInputWidthPx < 150 &&
+            'display: none'}
         }
       }
     }
@@ -384,20 +385,20 @@ export const IconDate = styled('div')`
 `;
 
 export const DateInputContainer = styled<PropsWithChildren<any>>(DateInput)`
-  .DayPicker-Day--today {
+  .rdp-day_today {
     background: var(--ui-calendar-today);
   }
-  .DayPicker-Day:hover {
+  .rdp-day:hover {
     background: var(--ui-option-hover) !important;
     color: var(--ui-foreground-on-card) !important;
   }
-  .DayPicker-Day.DayPicker-Day--disabled,
-  .DayPicker-Day.DayPicker-Day--disabled.DayPicker-Day:hover {
+  .rdp-button[disabled],
+  .rdp-button[disabled]:hover {
     background: transparent !important;
     cursor: no-drop !important;
     color: var(--ui-text-disabled-light) !important;
   }
-  .DayPicker-Day {
+  .rdp-day {
     margin: 1px !important;
   }
   @-moz-document url-prefix() {

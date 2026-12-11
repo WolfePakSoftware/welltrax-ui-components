@@ -7,7 +7,7 @@ import {
   ContainerTabsPanel,
   TabsSpaceFiller
 } from './style';
-import { Alert as WAlert, AlertProps } from '@blueprintjs/core';
+import { Alert as WAlert, AlertProps, Classes } from '@blueprintjs/core';
 import CarouselMultiple from '../Scroll/CarouselMultiple/VCarouselMultiple';
 import ItemSC from '../Scroll/CarouselMultiple/components/Item';
 import { find } from 'lodash';
@@ -193,6 +193,9 @@ export const VTabsPanel = (props: ITabsPanelProps) => {
         isOpen={isOpenConfirmationDialog}
         onCancel={toggleIsOpenDialogOpen}
         onConfirm={handleOkConfirmation}
+        onOpened={node => {
+          node.querySelector<HTMLElement>(`.${Classes.ALERT_FOOTER} .${Classes.BUTTON}`)?.focus();
+        }}
       >
         <p>
           {(tabsAlertProps && tabsAlertProps.bodyText) ||

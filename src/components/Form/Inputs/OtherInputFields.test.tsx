@@ -3,6 +3,7 @@
  */
 import React, { act } from 'react';
 import { fireEvent, render, screen, cleanup } from '@testing-library/react';
+import { Classes } from '@blueprintjs/core';
 import { FieldState } from 'formstate';
 import { VBasicSelectField } from './BasicSelectField';
 import { VBasicSliderField } from './BasicSliderField';
@@ -388,33 +389,33 @@ describe('VBasicSliderField', () => {
   it('shows fieldState value', () => {
     const fieldState = new FieldState<any>(50);
     const { container } = render(<VBasicSliderField id="test" fieldState={fieldState} />);
-    const slider = container.querySelector('.bp3-slider-handle') as HTMLElement;
+    const slider = container.querySelector(`.${Classes.SLIDER_HANDLE}`) as HTMLElement;
     expect(slider).toBeInTheDocument();
   });
 
   it('shows the value prop when there is no fieldState', () => {
     const { container } = render(<VBasicSliderField id="test" value={75} />);
-    const slider = container.querySelector('.bp3-slider-handle') as HTMLElement;
+    const slider = container.querySelector(`.${Classes.SLIDER_HANDLE}`) as HTMLElement;
     expect(slider).toBeInTheDocument();
   });
 
   it('fieldState wins over value prop', () => {
     const fieldState = new FieldState<any>(50);
     const { container } = render(<VBasicSliderField id="test" fieldState={fieldState} value={75} />);
-    const slider = container.querySelector('.bp3-slider-handle') as HTMLElement;
+    const slider = container.querySelector(`.${Classes.SLIDER_HANDLE}`) as HTMLElement;
     expect(slider).toBeInTheDocument();
   });
 
   it('shows 0 when neither fieldState nor value is provided', () => {
     const { container } = render(<VBasicSliderField id="test" />);
-    const slider = container.querySelector('.bp3-slider-handle') as HTMLElement;
+    const slider = container.querySelector(`.${Classes.SLIDER_HANDLE}`) as HTMLElement;
     expect(slider).toBeInTheDocument();
   });
 
   it('updates when fieldState observable value changes after mount', () => {
     const fieldState = new FieldState<any>(25);
     const { container } = render(<VBasicSliderField id="test" fieldState={fieldState} />);
-    const slider = container.querySelector('.bp3-slider-handle') as HTMLElement;
+    const slider = container.querySelector(`.${Classes.SLIDER_HANDLE}`) as HTMLElement;
     expect(slider).toBeInTheDocument();
 
     act(() => {
@@ -425,7 +426,7 @@ describe('VBasicSliderField', () => {
 
   it('updates when parent re-renders with new value prop', () => {
     const { container, rerender } = render(<VBasicSliderField id="test" value={25} />);
-    const slider = container.querySelector('.bp3-slider-handle') as HTMLElement;
+    const slider = container.querySelector(`.${Classes.SLIDER_HANDLE}`) as HTMLElement;
     expect(slider).toBeInTheDocument();
 
     rerender(<VBasicSliderField id="test" value={75} />);

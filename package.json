@@ -1,6 +1,6 @@
 {
   "name": "welltrax-ui-components",
-  "version": "1.3.0-beta.96",
+  "version": "2.0.0-beta.0",
   "description": "UI Interface Welltrax Projects",
   "author": "welltrax",
   "license": "MIT",
@@ -11,7 +11,6 @@
     "lib"
   ],
   "dependencies": {
-    "@blueprintjs/select": "3.19.1",
     "@hello-pangea/dnd": "18.0.1",
     "@types/react-outside-click-handler": "^1.2.0",
     "@types/react-text-mask": "^5.4.11",
@@ -35,14 +34,14 @@
     "validator": "^13.15.35"
   },
   "peerDependencies": {
-    "@blueprintjs/core": "^3.50.2",
-    "@blueprintjs/datetime": "^3.23.8",
-    "@blueprintjs/icons": "^3.29.0",
+    "@blueprintjs/core": "^6.24.0",
+    "@blueprintjs/datetime": "^6.3.6",
+    "@blueprintjs/icons": "^6.17.0",
     "formstate": "^1.3.0 || ^2.0.0",
     "mobx": "^5.15.4 || ^6.1.0",
     "mobx-react": "^6.1.4 || ^7.6.0",
-    "react": "^16.14.0 || ^17.0.0",
-    "react-dom": "^16.14.0 || ^17.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
     "styled-components": "^5.2.3"
   },
   "scripts": {
@@ -65,12 +64,16 @@
   },
   "devDependencies": {
     "@babel/core": "7.7.7",
-    "@blueprintjs/core": "3.53.0",
-    "@blueprintjs/datetime": "3.24.0",
-    "@blueprintjs/icons": "3.33.0",
+    "@blueprintjs/core": "6.24.0",
+    "@blueprintjs/datetime": "6.3.6",
+    "@blueprintjs/icons": "6.17.0",
+    "@blueprintjs/select": "6.4.6",
     "@pakenergy/design-system": "github:WolfePakSoftware/design-system#v1.7.1",
     "@semantic-release/changelog": "^5.0.1",
     "@semantic-release/git": "^9.0.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^16.3.3",
     "@types/color": "^3.0.0",
     "@types/jest": "^24.0.25",
     "@types/jquery": "^3.3.31",
@@ -101,9 +104,6 @@
     "cz-conventional-changelog": "3.2.0",
     "dotenv": "8.2.0",
     "dotenv-expand": "5.1.0",
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^16.3.3",
     "eslint": "^6.8.0",
     "eslint-config-react-app": "^5.1.0",
     "eslint-loader": "3.0.3",

@@ -18,7 +18,7 @@ import { FlexJustify, HeaderOrientation } from './types';
 export interface StyledCardProps {
   noHeader?: boolean;
   headerText?: string;
-  children?: any;
+  children?: React.ReactNode;
   headerIcon?: any;
   headerBackgroundColor?: any;
   backgroundColor?: any;
