@@ -7,7 +7,7 @@ import {
   Popover as WPopover,
   PopoverInteractionKind,
   Position,
-  IPopoverProps
+  PopoverProps
 } from '@blueprintjs/core';
 import { Classes as SelectClasses } from '@blueprintjs/select';
 import { observer } from 'mobx-react';
@@ -65,7 +65,7 @@ export type VSearchSelectFieldAsyncProps = Pick<
 };
 
 const Popover = WPopover as React.ComponentType<
-  React.PropsWithChildren<IPopoverProps>
+  React.PropsWithChildren<PopoverProps>
 >;
 
 export const VSearchSelectFieldAsync: FC<VSearchSelectFieldAsyncProps> = observer(
@@ -155,7 +155,7 @@ export const VSearchSelectFieldAsync: FC<VSearchSelectFieldAsyncProps> = observe
         <VSearchSelectBody>
           <Popover
             {...{ isOpen }}
-            targetClassName={'gsi-select-popover'}
+            targetProps={{ className: 'gsi-select-popover' }}
             popoverClassName={`${SelectClasses.SELECT_POPOVER} gsi-select-popover`}
             enforceFocus={false}
             autoFocus={false}
@@ -165,7 +165,6 @@ export const VSearchSelectFieldAsync: FC<VSearchSelectFieldAsyncProps> = observe
             interactionKind={PopoverInteractionKind.CLICK}
             modifiers={{
               flip: { enabled: true },
-              keepTogether: { enabled: true },
               preventOverflow: { enabled: true }
             }}
             shouldReturnFocusOnClose={false}

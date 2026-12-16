@@ -1,14 +1,13 @@
 import {
   DateRange,
-  IDateRangeShortcut,
+  DateRangeShortcut,
   TimePrecision
 } from '@blueprintjs/datetime';
+import { Boundary, PopoverProps } from '@blueprintjs/core';
 import { IStateCustomDateRange } from './IStateCustomDateRange';
 import { IDateType } from './ITypes';
 import { ITimeProps, ITipLabel } from './ICustomDateTimePicker';
 import { DayPickerProps } from 'react-day-picker';
-import { Modifiers as PopperModifiers } from 'popper.js';
-import { Boundary } from '@blueprintjs/core';
 
 export interface IDateRange {
   state: IStateCustomDateRange;
@@ -19,8 +18,8 @@ export interface IDateRange {
   format?: string;
   maxTime?: Date;
   minTime?: Date;
-  onShortcutChange?: (shortcut: IDateRangeShortcut, index: number) => void;
-  shortcuts?: boolean | IDateRangeShortcut[];
+  onShortcutChange?: (shortcut: DateRangeShortcut, index: number) => void;
+  shortcuts?: boolean | DateRangeShortcut[];
   selectedShortcutIndex?: number;
   disabled?: boolean;
   startTimeProps?: ITimeProps;
@@ -30,7 +29,7 @@ export interface IDateRange {
   useAmPm?: boolean;
   precision?: TimePrecision;
   dayPickerProps?: DayPickerProps;
-  popoverProps?: PopperModifiers;
+  popoverProps?: PopoverProps;
   allowSingleDayRange?: boolean;
   tipLabels?: ITipLabel;
   upperCaseFormat?: boolean;

@@ -1,7 +1,7 @@
 import { IStateCustomDateRange } from './IStateCustomDateRange';
 import {
   DateRange,
-  IDateRangeShortcut,
+  DateRangeShortcut,
   TimePrecision
 } from '@blueprintjs/datetime';
 import { IDateType } from './ITypes';
@@ -17,8 +17,8 @@ export interface IDateRangeDateTimeSection {
   dateType: IDateType;
   maxTime?: Date;
   minTime?: Date;
-  onShortcutChange?: (shortcut: IDateRangeShortcut, index: number) => void;
-  shortcuts?: boolean | IDateRangeShortcut[];
+  onShortcutChange?: (shortcut: DateRangeShortcut, index: number) => void;
+  shortcuts?: boolean | DateRangeShortcut[];
   selectedShortcutIndex?: number;
   disabled?: boolean;
   startTimeProps?: ITimeProps;

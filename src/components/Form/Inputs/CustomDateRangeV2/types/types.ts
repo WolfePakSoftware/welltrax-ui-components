@@ -6,11 +6,11 @@ export interface IVCustomDateRangeV2 {
   defaultEndTimeWithEndDay?: boolean;
   format?: FormatType;
   fieldState?: FieldState<DateRange>;
-  shortcuts?: IDateRangeShortcut[];
+  shortcuts?: DateRangeShortcut[];
   onChange?: (range: DateRange) => void;
   value?: DateRange;
   id?: string;
-  onChangeShortcut?: (shortcut: IDateRangeShortcut) => void;
+  onChangeShortcut?: (shortcut: DateRangeShortcut) => void;
   maxDate?: Date;
 }
 
@@ -19,13 +19,13 @@ export type FormatType =
   | 'MM/DD/YYYY'
   | 'MM/DD/YYYY HH:mm';
 
-export interface IDateRangeShortcut {
+export interface DateRangeShortcut {
   dateRange: [Date | null, Date | null];
   label: string;
   includeTime: boolean;
 }
 
-export const DEFAULT_SHORTCUTS: IDateRangeShortcut[] = [
+export const DEFAULT_SHORTCUTS: DateRangeShortcut[] = [
   {
     dateRange: [
       moment(`${moment().format('MM/DD/YYYY')} 12:00 am`).toDate(),

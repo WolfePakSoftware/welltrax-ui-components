@@ -100,6 +100,8 @@ export const PaginationStyled = styled<PropsWithChildren<any>>(Pagination)`
     font-weight: 400;
     /* The footer's own text color; today's lighter gray read as disabled. */
     color: inherit;
+    /* White as on Blueprint 3; Blueprint 6 gives native selects a light gray. */
+    background-color: var(--color-card);
     border-radius: 4px;
   }
 

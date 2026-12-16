@@ -5,7 +5,7 @@ import { observer, useLocalStore } from 'mobx-react';
 import { CustomDateRangeV2Store } from './stores/CustomDateRangeV2Store';
 import {
   DEFAULT_SHORTCUTS,
-  IDateRangeShortcut,
+  DateRangeShortcut,
   IVCustomDateRangeV2
 } from './types/types';
 import { StyledDateRange } from './styles/styles';
@@ -34,7 +34,7 @@ export const VCustomDateRangeV2 = observer((props: IVCustomDateRangeV2) => {
     setComponentRef
   } = useLocalStore(() => new CustomDateRangeV2Store(onChangeShortcut));
 
-  const shortcuts: IDateRangeShortcut[] = useMemo(() => {
+  const shortcuts: DateRangeShortcut[] = useMemo(() => {
     setShortcuts(props.shortcuts || DEFAULT_SHORTCUTS);
     return props.shortcuts || DEFAULT_SHORTCUTS;
   }, [props.shortcuts]);

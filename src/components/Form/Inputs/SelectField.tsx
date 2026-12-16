@@ -6,7 +6,7 @@ import {
   Icon,
   IconName,
   Intent,
-  IPopoverProps,
+  PopoverProps,
   MenuDivider,
   MenuItem
 } from '@blueprintjs/core';
@@ -49,7 +49,7 @@ export interface ISelectFieldProps extends IFieldProps {
   clearValue?: any;
   isLoading?: boolean;
   tipLabel?: string;
-  popoverProps?: IPopoverProps;
+  popoverProps?: PopoverProps;
   resetOnClose?: boolean;
   allowEmptyItem?: boolean;
   allowOrder?: boolean;
@@ -389,7 +389,6 @@ export class VSelectField extends React.Component<ISelectFieldProps, IState> {
               onOpening,
               modifiers: {
                 flip: { enabled: true },
-                keepTogether: { enabled: true },
                 preventOverflow: { enabled: true }
               },
               shouldReturnFocusOnClose: false,

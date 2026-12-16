@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 /** Blueprint */
-import { IconName, Intent, IPopoverProps } from '@blueprintjs/core';
+import { IconName, Intent, PopoverProps } from '@blueprintjs/core';
 import {
   DateFormatProps,
   DateRange,
@@ -15,7 +15,6 @@ import 'moment/locale/en-gb';
 import 'moment/locale/es';
 import 'moment/locale/fr';
 import { DayPickerProps } from 'react-day-picker';
-import MomentLocaleUtils from 'react-day-picker/moment';
 import { Validators } from '../Validators';
 import { FormFieldContainer } from './FormFieldContainer';
 import { IFieldProps } from './IFieldProps';
@@ -34,7 +33,7 @@ export interface IInputFieldProps extends IFieldProps {
   fill?: boolean;
   icon?: IIcon;
   format?: string;
-  popoverProps?: IPopoverProps;
+  popoverProps?: PopoverProps;
   dayPickerProps?: DayPickerProps;
   precision?: TimePrecision;
   useAmPm?: boolean;
@@ -145,7 +144,7 @@ export const VDateRangePicker = observer((props: IInputFieldProps) => {
     onFocusStart,
     onBlurEnd,
     onFocusEnd,
-    locale = 'en'
+    locale = 'en-US'
   } = props;
   const defaultMaxDate = useDefaultMaxDate();
 
@@ -215,7 +214,6 @@ export const VDateRangePicker = observer((props: IInputFieldProps) => {
             ...dayPickerProps
           }}
           shortcuts={props.shortcuts}
-          localeUtils={MomentLocaleUtils}
           allowSingleDayRange={allowSingleDayRange}
           contiguousCalendarMonths={contiguousCalendarMonths}
           startInputProps={{

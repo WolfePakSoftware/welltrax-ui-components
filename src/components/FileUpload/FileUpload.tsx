@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AnchorButton,
-  IPopoverProps,
+  PopoverProps,
   MenuItem,
   Position,
   Popover as WPopover
@@ -10,7 +10,7 @@ import ConfirmAndEditFile from './ConfirmAndEditFile';
 import { OptionsMenu } from './styles';
 
 const Popover = WPopover as React.ComponentType<
-  React.PropsWithChildren<IPopoverProps>
+  React.PropsWithChildren<PopoverProps>
 >;
 export interface FileUploadProps {
   handleFileUpload?: any;
@@ -97,9 +97,9 @@ export const FileUpload = (props: FileUploadProps) => {
       <Popover
         content={
           <OptionsMenu>
-            <MenuItem icon={'cloud-download'} />
-            <MenuItem icon={'trash'} />
-            <MenuItem icon={'eye-open'} />
+            <MenuItem icon={'cloud-download'} text={null} />
+            <MenuItem icon={'trash'} text={null} />
+            <MenuItem icon={'eye-open'} text={null} />
           </OptionsMenu>
         }
         position={Position.BOTTOM_LEFT}

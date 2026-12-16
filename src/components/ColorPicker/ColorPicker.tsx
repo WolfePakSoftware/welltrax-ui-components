@@ -148,17 +148,19 @@ export const VColorPicker = (props: IProps) => {
           enforceFocus
           usePortal={true}
           ref={pickerRef}
-          target={
-            <InputColor
-              className="gsi-input-color"
-              width={props.width}
-              height={props.height}
-              defaultColor={state.currentColor}
-              onClick={waitForHandleClick}
-            />
-          }
           position={props.position ? props.position : 'right'}
-          boundary={props.boundary ? props.boundary : 'scrollParent'}
+          boundary={
+            !props.boundary || props.boundary === 'scrollParent'
+              ? 'clippingParents'
+              : undefined
+          }
+          rootBoundary={
+            props.boundary === 'viewport'
+              ? 'viewport'
+              : props.boundary === 'window'
+                ? 'document'
+                : undefined
+          }
           modifiers={{
             preventOverflow: {
               enabled: true
@@ -168,7 +170,15 @@ export const VColorPicker = (props: IProps) => {
             if (!nextOpenState) setIsOpen(false);
           }}
           shouldReturnFocusOnClose={false}
-        />
+        >
+          <InputColor
+            className="gsi-input-color"
+            width={props.width}
+            height={props.height}
+            defaultColor={state.currentColor}
+            onClick={waitForHandleClick}
+          />
+        </Popover>
       )}
     </div>
   );

@@ -2,7 +2,7 @@ import { action, observable } from 'mobx';
 import { observeDecorators } from '../../../observeDecorators';
 import moment from 'moment';
 import { FieldState } from 'formstate';
-import { FormatType, IDateRangeShortcut } from '../types/types';
+import { FormatType, DateRangeShortcut } from '../types/types';
 import {
   Classes as DatetimeClasses,
   DateRange,
@@ -13,11 +13,11 @@ import { Classes as CoreClasses } from '@blueprintjs/core';
 export class CustomDateRangeV2Store {
   @observable range: DateRange = [null, null];
   @observable isChangedByDayPicker: boolean = false;
-  @observable shortcuts: IDateRangeShortcut[] = [];
-  @observable onChangeShortcut?: (shortcut: IDateRangeShortcut) => void;
+  @observable shortcuts: DateRangeShortcut[] = [];
+  @observable onChangeShortcut?: (shortcut: DateRangeShortcut) => void;
   @observable componentRef?: DateRangeInput | null = null;
 
-  constructor(onChangeShortcut?: (shortcut: IDateRangeShortcut) => void) {
+  constructor(onChangeShortcut?: (shortcut: DateRangeShortcut) => void) {
     this.onChangeShortcut = onChangeShortcut;
     observeDecorators(this);
   }
@@ -26,7 +26,7 @@ export class CustomDateRangeV2Store {
     this.componentRef = ref;
   };
 
-  @action setShortcuts = (value: IDateRangeShortcut[]) => {
+  @action setShortcuts = (value: DateRangeShortcut[]) => {
     this.shortcuts = value;
   };
 

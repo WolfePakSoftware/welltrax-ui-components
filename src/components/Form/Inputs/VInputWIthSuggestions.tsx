@@ -6,7 +6,7 @@ import {
   IconName,
   InputGroup,
   Intent,
-  IPopoverProps,
+  PopoverProps,
   Menu,
   MenuItem,
   Popover as WPopover
@@ -23,7 +23,7 @@ import styled from 'styled-components';
 import { IItemMultiple } from './SelectMultipleField';
 
 const Popover = WPopover as React.ComponentType<
-  React.PropsWithChildren<IPopoverProps>
+  React.PropsWithChildren<PopoverProps>
 >;
 /**
  * Field component. Must be an observer.
@@ -123,11 +123,10 @@ export class VInputFieldWithSuggestions extends React.Component<
     return (
       <StyledPopoverContainer style={{ width: '100%' }}>
         <Popover
-          boundary="viewport"
+          rootBoundary="viewport"
           canEscapeKeyClose={true}
           hasBackdrop={false}
           modifiers={{
-            keepTogether: { enabled: true },
             preventOverflow: { enabled: true }
           }}
           shouldReturnFocusOnClose={false}
@@ -297,10 +296,7 @@ export class VInputFieldWithSuggestions extends React.Component<
 }
 
 const StyledPopoverContainer = styled.div`
-  & .${Classes.POPOVER_WRAPPER} {
+  & .${Classes.POPOVER_TARGET} {
     width: 100%;
-    & .${Classes.POPOVER_TARGET} {
-      width: 100%;
-    }
   }
 `;

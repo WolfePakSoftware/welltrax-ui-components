@@ -2,10 +2,13 @@ import '@blueprintjs/core/lib/css/blueprint.css';
 import '@blueprintjs/datetime/lib/css/blueprint-datetime.css';
 import { observer } from 'mobx-react';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 const TestComponent = observer(() => {
   return <>Test Component!!!</>;
 });
 
-ReactDOM.render(<TestComponent />, document.getElementById('root'));
+const container = document.getElementById('root');
+if (container) {
+  createRoot(container).render(<TestComponent />);
+}

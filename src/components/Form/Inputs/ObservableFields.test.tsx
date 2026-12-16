@@ -12,7 +12,7 @@ import { VTagInputField } from './TagInputField';
 it('NumericField stays in sync with its FieldState: typing and an outside set', () => {
   const fieldState = new FieldState<any>('');
   render(<VNumericField id="qty" fieldState={fieldState} />);
-  const input = screen.getByRole('textbox') as HTMLInputElement;
+  const input = screen.getByRole('spinbutton') as HTMLInputElement;
 
   fireEvent.change(input, { target: { value: '12' } });
   expect(fieldState.value).toBe(12);

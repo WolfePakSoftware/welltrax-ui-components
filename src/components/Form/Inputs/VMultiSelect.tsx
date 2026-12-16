@@ -3,7 +3,7 @@ import React from 'react';
 import {
   Classes as CoreClasses,
   DISPLAYNAME_PREFIX,
-  IPopoverProps,
+  PopoverProps,
   Popover as WPopover,
   Position,
   TagInput,
@@ -13,14 +13,14 @@ import {
 import {
   Classes,
   MultiSelectProps,
-  IQueryListRendererProps,
+  QueryListRendererProps,
   QueryList
 } from '@blueprintjs/select';
 import { invoke } from 'lodash';
 import { keyName } from './keyName';
 
 const Popover = WPopover as React.ComponentType<
-  React.PropsWithChildren<IPopoverProps>
+  React.PropsWithChildren<PopoverProps>
 >;
 
 export interface IVMultiSelectProps<T> extends MultiSelectProps<T> {
@@ -73,7 +73,7 @@ export class VMultiSelect<T> extends React.PureComponent<
     );
   }
 
-  private renderQueryList = (listProps: IQueryListRendererProps<T>) => {
+  private renderQueryList = (listProps: QueryListRendererProps<T>) => {
     const {
       fill,
       tagInputProps = {},
@@ -84,7 +84,6 @@ export class VMultiSelect<T> extends React.PureComponent<
     const { handlePaste, handleKeyDown, handleKeyUp } = listProps;
 
     if (fill) {
-      popoverProps.fill = true;
       tagInputProps.fill = true;
     }
 
@@ -101,6 +100,7 @@ export class VMultiSelect<T> extends React.PureComponent<
         enforceFocus={false}
         isOpen={this.state.isOpen}
         position={Position.BOTTOM_LEFT}
+        fill={fill}
         {...popoverProps}
         shouldReturnFocusOnClose={false}
         className={`${listProps.className} ${popoverProps.className}`}

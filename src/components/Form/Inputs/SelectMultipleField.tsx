@@ -9,7 +9,7 @@ import {
   Intent,
   MenuDivider,
   MenuItem,
-  IPopoverProps
+  PopoverProps
 } from '@blueprintjs/core';
 /** FieldState */
 import {
@@ -51,7 +51,7 @@ export interface ISelectFieldProps extends IFieldProps {
   allowEmptyItem?: boolean;
   allowOrder?: boolean;
   orderDirection?: 'asc' | 'desc';
-  popoverProps?: IPopoverProps;
+  popoverProps?: PopoverProps;
 }
 
 /**
@@ -432,7 +432,6 @@ export const VSelectMultiple = observer((props: ISelectFieldProps) => {
             onClosing: clearActive,
             modifiers: {
               flip: { enabled: true },
-              keepTogether: { enabled: true },
               preventOverflow: { enabled: true }
             },
             shouldReturnFocusOnClose: false,

@@ -3,6 +3,7 @@
  */
 import React from 'react';
 import { act, fireEvent, render } from '@testing-library/react';
+import { Classes } from '@blueprintjs/core';
 import { VColorPicker } from './ColorPicker';
 
 const originalCreateRange = document.createRange;
@@ -68,7 +69,7 @@ describe('VColorPicker opens on click', () => {
       fireEvent.click(colorInput);
     });
 
-    const popover = document.querySelector('.bp3-popover');
+    const popover = document.querySelector(`.${Classes.POPOVER}`);
     expect(popover).toBeInTheDocument();
   });
 

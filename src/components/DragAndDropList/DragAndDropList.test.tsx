@@ -1,5 +1,6 @@
 import React, { act } from 'react';
 import { fireEvent, render } from '@testing-library/react';
+import { Classes } from '@blueprintjs/core';
 import { DragAndDropList } from './DragAndDropList';
 import { IDNDList } from './types';
 
@@ -56,7 +57,7 @@ it('shows spinner when loading and hides items', () => {
     }
   ];
   const { container, queryByText } = render(<DragAndDropList list={loadingLists} />);
-  const spinner = container.querySelector('.bp3-spinner');
+  const spinner = container.querySelector(`.${Classes.SPINNER}`);
   expect(spinner).toBeInTheDocument();
   expect(queryByText('Item One')).not.toBeInTheDocument();
   expect(queryByText('Item Two')).not.toBeInTheDocument();
@@ -77,7 +78,7 @@ it('shows items when not loading', () => {
   const { getByText, container } = render(<DragAndDropList list={loadedLists} />);
   expect(getByText('Item One')).toBeInTheDocument();
   expect(getByText('Item Two')).toBeInTheDocument();
-  const spinner = container.querySelector('.bp3-spinner');
+  const spinner = container.querySelector(`.${Classes.SPINNER}`);
   expect(spinner).not.toBeInTheDocument();
 });
 
@@ -96,7 +97,7 @@ it('switches from loading to loaded and shows items', () => {
   const { rerender, container, queryByText, getByText } = render(
     <DragAndDropList list={loadingLists} />
   );
-  expect(container.querySelector('.bp3-spinner')).toBeInTheDocument();
+  expect(container.querySelector(`.${Classes.SPINNER}`)).toBeInTheDocument();
   expect(queryByText('Item One')).not.toBeInTheDocument();
 
   const loadedLists: IDNDList[] = [
@@ -113,7 +114,7 @@ it('switches from loading to loaded and shows items', () => {
   rerender(<DragAndDropList list={loadedLists} />);
   expect(getByText('Item One')).toBeInTheDocument();
   expect(getByText('Item Two')).toBeInTheDocument();
-  expect(container.querySelector('.bp3-spinner')).not.toBeInTheDocument();
+  expect(container.querySelector(`.${Classes.SPINNER}`)).not.toBeInTheDocument();
 });
 
 it('attaches drag and drop ref while loading', () => {
