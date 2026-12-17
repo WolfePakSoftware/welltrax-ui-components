@@ -22,6 +22,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+      id-token: write
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -50,8 +51,8 @@ jobs:
       - name: Build Project
         run: yarn build
 
+      # The release tools run with npx at pinned versions, so they stay out of the library's install on Node 20.
       - name: Semantic Release
-        run: yarn semver
+        run: npx -p semantic-release@25.0.9 -p @semantic-release/changelog@6.0.3 -p @semantic-release/git@10.0.1 semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
