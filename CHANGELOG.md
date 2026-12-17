@@ -1,3 +1,13 @@
+# [2.0.0-beta.1](https://github.com/WolfePakSoftware/welltrax-ui-components/compare/v1.3.0-beta.99...v2.0.0-beta.1) (2026-12-17)
+
+
+* Publish releases with npm trusted publishing ([#41](https://github.com/WolfePakSoftware/welltrax-ui-components/issues/41)) ([1ade28f](https://github.com/WolfePakSoftware/welltrax-ui-components/commit/1ade28f833141f7188e8c018ae2e75aee8fc280e))
+
+
+### BREAKING CHANGES
+
+* the components move to Blueprint 6 and React 18 or 19 peers (#38).
+
 # [1.3.0-beta.85](https://github.com/gsi-chao/gsi-ui/compare/v1.3.0-beta.84...v1.3.0-beta.85) (2023-06-22)
 
 
