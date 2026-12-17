@@ -53,8 +53,7 @@
     "lint": "tslint './src/**/*.{ts,tsx}'",
     "format": "prettier --write './src/**/*.{ts,tsx}'",
     "precheck": "npm run format && npm run precommit && npm run lint",
-    "commit": "git-cz",
-    "semver": "semantic-release"
+    "commit": "git-cz"
   },
   "husky": {
     "hooks": {
@@ -69,8 +68,6 @@
     "@blueprintjs/icons": "6.17.0",
     "@blueprintjs/select": "6.4.6",
     "@pakenergy/design-system": "github:WolfePakSoftware/design-system#v1.7.1",
-    "@semantic-release/changelog": "^6.0.3",
-    "@semantic-release/git": "^10.0.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^16.3.3",
@@ -139,7 +136,6 @@
     "react-dev-utils": "^10.0.0",
     "react-dom": "18.3.1",
     "resolve": "1.14.1",
-    "semantic-release": "^25",
     "style-loader": "1.1.2",
     "styled-components": "5.2.3",
     "terser-webpack-plugin": "2.3.1",
