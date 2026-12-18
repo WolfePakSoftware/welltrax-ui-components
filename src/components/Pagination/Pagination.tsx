@@ -1,71 +1,136 @@
-import { Button, Icon, MenuItem } from '@blueprintjs/core';
-import { Select } from '@blueprintjs/select';
-import React, { useEffect, useState } from 'react';
+import { Icon, Popover } from '@blueprintjs/core';
+import React, { useEffect, useRef, useState } from 'react';
 import { IPagination } from './types';
-import { PaginationStyled } from './styles';
+import { PageSizeList, PageSizePopoverStyle, PaginationStyled } from './styles';
 
 interface PageSizeOption {
   label: string;
   value: string;
 }
 
-const PageSizeSelect = Select.ofType<PageSizeOption>();
+let pickerCount = 0;
 
-const StyledPageSizeSelect = (props: any) => {
-  const options: PageSizeOption[] = React.Children.map(props.children, (child: any) => {
-    if (child && child.props) {
-      return {
-        label: child.props.children,
-        value: child.props.value,
-      };
-    }
-    return null;
-  }).filter(Boolean);
+// The page size picker rc-pagination renders through selectComponentClass: a combobox button and a listbox, as rc-select gave before Blueprint 6.
+const PageSizeSelect = (props: any) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useRef(`gsi-page-size-${++pickerCount}`).current;
 
-  const selectedOption = options.find(opt => opt.value === props.value) || options[0];
+  const options: PageSizeOption[] = (React.Children.map(props.children, (child: any) =>
+    child?.props ? { label: child.props.children, value: String(child.props.value) } : null
+  ) || []).filter(Boolean);
+  const selected = Math.max(0, options.findIndex(o => o.value === String(props.value)));
 
-  const handleSelect = (item: PageSizeOption) => {
-    if (props.onChange) {
-      props.onChange(item.value);
+  const open = () => {
+    if (props.disabled) return;
+    setActive(selected);
+    setIsOpen(true);
+  };
+  const close = () => {
+    setIsOpen(false);
+    button.current?.focus();
+  };
+  const choose = (index: number) => {
+    props.onChange?.(options[index].value);
+    close();
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const step = (delta: number) => setActive(i => Math.min(options.length - 1, Math.max(0, i + delta)));
+    switch (event.key) {
+      case 'ArrowDown':
+      case 'ArrowUp':
+        event.preventDefault();
+        if (!isOpen) open();
+        else step(event.key === 'ArrowDown' ? 1 : -1);
+        break;
+      case 'Enter':
+      case ' ':
+        event.preventDefault();
+        if (isOpen) choose(active);
+        else open();
+        break;
+      case 'Escape':
+        if (isOpen) {
+          event.preventDefault();
+          event.stopPropagation();
+          close();
+        }
+        break;
+      case 'Tab':
+        if (isOpen) setIsOpen(false);
+        break;
     }
   };
 
   return (
-    <PageSizeSelect
-      items={options}
-      activeItem={selectedOption}
-      onItemSelect={handleSelect}
-      filterable={false}
-      disabled={props.disabled}
-      className={props.className}
-      itemRenderer={(item, { handleClick, handleFocus, modifiers }) => (
-        <MenuItem
-          key={item.value}
-          text={item.label}
-          onClick={handleClick}
-          onFocus={handleFocus}
-          active={modifiers.active}
-          roleStructure="listoption"
-          selected={item.value === selectedOption.value}
-        />
-      )}
-      popoverProps={{
-        placement: 'bottom-start',
-        matchTargetWidth: true,
-        minimal: true,
-      }}
-    >
-      <Button
+    <span className={props.className}>
+      <PageSizePopoverStyle />
+      <span id={`${id}-label`} className="gsi-page-size-label">
+        Page size
+      </span>
+      <Popover
+        isOpen={isOpen}
+        onInteraction={next => (next ? open() : setIsOpen(false))}
+        placement="bottom-start"
+        minimal
+        matchTargetWidth
+        popoverClassName="gsi-page-size-popover"
+        // rc-select opened its list 4px from the field and 1px wider on the left, over the field's border
+        modifiers={{ offset: { enabled: true, options: { offset: [-1, 4] } } }}
+        autoFocus={false}
+        enforceFocus={false}
         disabled={props.disabled}
-        text={selectedOption.label}
-        aria-label="Page size"
-        rightIcon={<span className="page-size-caret">▾</span>}
+        // The button is the combobox; Popover's own target props (aria-haspopup menu) are left out on purpose
+        renderTarget={({ ref, className, onClick }) => (
+          <button
+            ref={element => {
+              (button as React.MutableRefObject<HTMLButtonElement | null>).current = element;
+              if (typeof ref === 'function') ref(element);
+              else if (ref) (ref as React.MutableRefObject<HTMLElement | null>).current = element;
+            }}
+            id={`${id}-button`}
+            type="button"
+            className={`${className ?? ''} gsi-page-size-button`}
+            role="combobox"
+            aria-labelledby={`${id}-label ${id}-value`}
+            aria-haspopup="listbox"
+            aria-expanded={isOpen}
+            aria-controls={`${id}-list`}
+            aria-activedescendant={isOpen ? `${id}-option-${active}` : undefined}
+            disabled={props.disabled}
+            onClick={onClick}
+            onKeyDown={onKeyDown}
+          >
+            <span id={`${id}-value`}>{options[selected]?.label}</span>
+            <Icon icon="caret-down" aria-hidden />
+          </button>
+        )}
+        content={
+          <PageSizeList id={`${id}-list`} role="listbox" aria-labelledby={`${id}-label`}>
+            {options.map((option, index) => (
+              <li
+                key={option.value}
+                id={`${id}-option-${index}`}
+                role="option"
+                aria-selected={index === selected}
+                className={index === active ? 'gsi-page-size-active' : undefined}
+                onMouseEnter={() => setActive(index)}
+                onMouseDown={event => event.preventDefault()}
+                onClick={() => choose(index)}
+              >
+                {option.label}
+              </li>
+            ))}
+          </PageSizeList>
+        }
       />
-    </PageSizeSelect>
+    </span>
   );
 };
 
-StyledPageSizeSelect.Option = ({ children, value }: any) => null;
+PageSizeSelect.Option = (_: any) => null;
 
 export const RCPagination = (props: IPagination) => {
   const [local, setLocal] = useState({});
@@ -79,7 +144,7 @@ export const RCPagination = (props: IPagination) => {
     <PaginationStyled
       disabled={props.disabled}
       showSizeChanger={props.total === 0 ? false : props.showSizeChanger}
-      selectComponentClass={StyledPageSizeSelect as any}
+      selectComponentClass={PageSizeSelect as any}
       locale={local}
       {...props}
       nextIcon={

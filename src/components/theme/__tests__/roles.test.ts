@@ -16,6 +16,16 @@ describe('UI Roles exact values', () => {
     rolesContent = readFileSync(ROLES_FILE, 'utf-8');
   });
 
+  describe('Page size picker, as rc-select drew it', () => {
+    it.each([
+      ['ui-page-size-text', '#666666'],
+      ['ui-page-size-border', '#878d93'],
+      ['ui-page-size-list-border', '#d9d9d9']
+    ])('should have --%s with exact value %s', (role, hex) => {
+      expect(extractRoleValue(rolesContent, role)).toBe(hex);
+    });
+  });
+
   describe('DnDList background', () => {
     it('should have --ui-dnd-background with exact beta value #eae8e8', () => {
       const value = extractRoleValue(rolesContent, 'ui-dnd-background');
