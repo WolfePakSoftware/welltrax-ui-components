@@ -85,6 +85,11 @@ export const UIRoles = createGlobalStyle`
     --ui-input-ring: #10161a26;
     --ui-tabs-border: #dbdcdd;
     --ui-color-picker-border: #808080;
+
+    /* Page size picker, as rc-select drew it before Blueprint 6 */
+    --ui-page-size-text: #666666;
+    --ui-page-size-border: #878d93;
+    --ui-page-size-list-border: #d9d9d9;
   }
 `;
 
