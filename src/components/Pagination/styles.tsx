@@ -87,30 +87,8 @@ export const PaginationStyled = styled<PropsWithChildren<any>>(Pagination)`
   .rc-pagination-options-quick-jumper input,
   .rc-pagination-options-quick-jumper button,
   .rc-pagination-simple .rc-pagination-simple-pager input,
-  .rc-pagination-simple .rc-pagination-simple-pager button,
-  select {
+  .rc-pagination-simple .rc-pagination-simple-pager button {
     border-radius: 4px;
-  }
-
-  select {
-    height: 28px;
-    padding: 0 20px 0 8px;
-    font-size: 12px;
-    font-family: 'Museo Sans 300', sans-serif;
-    font-weight: 400;
-    /* The footer's own text color; today's lighter gray read as disabled. */
-    color: inherit;
-    /* White as on Blueprint 3; Blueprint 6 gives native selects a light gray. */
-    background-color: var(--color-card);
-    border-radius: 4px;
-  }
-
-  select:hover {
-    border-color: ${buttonColor};
-  }
-
-  select:focus {
-    border-color: ${buttonColor};
   }
 
   /* The page size picker keeps the look rc-select gave it before Blueprint 6 */

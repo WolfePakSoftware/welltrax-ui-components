@@ -68,6 +68,11 @@ describe('Pagination page size picker keys as before Blueprint 6', () => {
     expect(screen.getByRole('combobox', { name: 'Page size 20 / page' })).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('takes its name from pageSizeLabel, so the app can pass a translation', () => {
+    renderPager({ pageSizeLabel: 'Tamaño de página' });
+    expect(screen.getByRole('combobox', { name: 'Tamaño de página 20 / page' })).toBeInTheDocument();
+  });
+
   it('opens with Enter, the current size active and selected', async () => {
     const { container } = renderPager();
     picker(container).focus();

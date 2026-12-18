@@ -1,5 +1,5 @@
 import { Icon, Popover } from '@blueprintjs/core';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { IPagination } from './types';
 import { PageSizeList, PageSizePopoverStyle, PaginationStyled } from './styles';
 
@@ -10,12 +10,16 @@ interface PageSizeOption {
 
 let pickerCount = 0;
 
+// rc-pagination renders the picker itself, so its name comes through context.
+const PageSizeLabel = createContext('Page size');
+
 // The page size picker rc-pagination renders through selectComponentClass: a combobox button and a listbox, as rc-select gave before Blueprint 6.
 const PageSizeSelect = (props: any) => {
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState(0);
   const button = useRef<HTMLButtonElement>(null);
   const id = useRef(`gsi-page-size-${++pickerCount}`).current;
+  const label = useContext(PageSizeLabel);
 
   const options: PageSizeOption[] = (React.Children.map(props.children, (child: any) =>
     child?.props ? { label: child.props.children, value: String(child.props.value) } : null
@@ -68,7 +72,7 @@ const PageSizeSelect = (props: any) => {
     <span className={props.className}>
       <PageSizePopoverStyle />
       <span id={`${id}-label`} className="gsi-page-size-label">
-        Page size
+        {label}
       </span>
       <Popover
         isOpen={isOpen}
@@ -132,7 +136,7 @@ const PageSizeSelect = (props: any) => {
 
 PageSizeSelect.Option = (_: any) => null;
 
-export const RCPagination = (props: IPagination) => {
+export const RCPagination = ({ pageSizeLabel = 'Page size', ...props }: IPagination) => {
   const [local, setLocal] = useState({});
 
   useEffect(() => {
@@ -141,44 +145,46 @@ export const RCPagination = (props: IPagination) => {
   }, []);
 
   return (
-    <PaginationStyled
-      disabled={props.disabled}
-      showSizeChanger={props.total === 0 ? false : props.showSizeChanger}
-      selectComponentClass={PageSizeSelect as any}
-      locale={local}
-      {...props}
-      nextIcon={
-        props.nextIcon || (
-          <Icon
-            icon={'chevron-right'}
-            className={'gsi-pagination-navigation-icon'}
-          />
-        )
-      }
-      prevIcon={
-        props.prevIcon || (
-          <Icon
-            icon={'chevron-left'}
-            className={'gsi-pagination-navigation-icon'}
-          />
-        )
-      }
-      jumpNextIcon={
-        props.jumpNextIcon || (
-          <Icon
-            icon={'double-chevron-right'}
-            className={'gsi-pagination-navigation-jump-icon'}
-          />
-        )
-      }
-      jumpPrevIcon={
-        props.jumpPrevIcon || (
-          <Icon
-            icon={'double-chevron-left'}
-            className={'gsi-pagination-navigation-jump-icon'}
-          />
-        )
-      }
-    />
+    <PageSizeLabel.Provider value={pageSizeLabel}>
+      <PaginationStyled
+        disabled={props.disabled}
+        showSizeChanger={props.total === 0 ? false : props.showSizeChanger}
+        selectComponentClass={PageSizeSelect as any}
+        locale={local}
+        {...props}
+        nextIcon={
+          props.nextIcon || (
+            <Icon
+              icon={'chevron-right'}
+              className={'gsi-pagination-navigation-icon'}
+            />
+          )
+        }
+        prevIcon={
+          props.prevIcon || (
+            <Icon
+              icon={'chevron-left'}
+              className={'gsi-pagination-navigation-icon'}
+            />
+          )
+        }
+        jumpNextIcon={
+          props.jumpNextIcon || (
+            <Icon
+              icon={'double-chevron-right'}
+              className={'gsi-pagination-navigation-jump-icon'}
+            />
+          )
+        }
+        jumpPrevIcon={
+          props.jumpPrevIcon || (
+            <Icon
+              icon={'double-chevron-left'}
+              className={'gsi-pagination-navigation-jump-icon'}
+            />
+          )
+        }
+      />
+    </PageSizeLabel.Provider>
   );
 };
