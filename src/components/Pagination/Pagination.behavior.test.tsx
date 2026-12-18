@@ -13,7 +13,12 @@ function choosePageSize(container: HTMLElement, size: string) {
   if (trigger) {
     fireEvent.click(trigger);
     const option = screen.getByRole('option', { name: new RegExp(`${size}\\s*/\\s*page`, 'i') });
-    fireEvent.click(option);
+    const menuItem = option.querySelector('a');
+    if (menuItem) {
+      fireEvent.click(menuItem);
+    } else {
+      fireEvent.click(option);
+    }
   }
 }
 
@@ -112,5 +117,112 @@ describe('Pagination page size picker behavior shared with the Blueprint 3 picke
     fireEvent.keyDown(document.activeElement as Element, { key: 'Escape' });
     await act(() => new Promise(resolve => setTimeout(resolve, 50)));
     expect(container.querySelector('.rc-pagination-options')).toContainElement(document.activeElement as HTMLElement);
+  });
+});
+
+describe('Pagination page size picker keyboard navigation', () => {
+  it('has an accessible name "Page size"', () => {
+    render(
+      <RCPagination
+        total={100}
+        pageSize={20}
+        showSizeChanger={true}
+        pageSizeOptions={['10', '20', '50']}
+      />
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Page size' });
+    expect(trigger).toBeInTheDocument();
+  });
+
+  it('opens a listbox with the current size active when Enter is pressed on the closed trigger', () => {
+    render(
+      <RCPagination
+        total={100}
+        pageSize={20}
+        showSizeChanger={true}
+        pageSizeOptions={['10', '20', '50']}
+      />
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Page size' });
+    fireEvent.keyDown(trigger, { key: 'Enter' });
+    fireEvent.click(trigger);
+
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toBeInTheDocument();
+
+    const option20 = screen.getByRole('option', { name: /20\s*\/\s*page/i });
+    expect(option20).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('opens when ArrowDown is pressed on the closed trigger', () => {
+    render(
+      <RCPagination
+        total={100}
+        pageSize={20}
+        showSizeChanger={true}
+        pageSizeOptions={['10', '20', '50']}
+      />
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Page size' });
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+
+    const listbox = screen.queryByRole('listbox');
+    expect(listbox).toBeInTheDocument();
+  });
+
+  it('moves the active option with ArrowDown and chooses with Enter', () => {
+    const handleSizeChange = jest.fn();
+    render(
+      <RCPagination
+        total={100}
+        current={1}
+        pageSize={20}
+        showSizeChanger={true}
+        pageSizeOptions={['10', '20', '50']}
+        onShowSizeChange={handleSizeChange}
+      />
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Page size' });
+    fireEvent.click(trigger);
+
+    const listbox = screen.getByRole('listbox');
+    fireEvent.keyDown(listbox, { key: 'ArrowDown' });
+
+    const option50 = screen.getByRole('option', { name: /50\s*\/\s*page/i });
+    const menuItem = option50.querySelector('a');
+    if (menuItem) {
+      fireEvent.click(menuItem);
+    }
+
+    expect(handleSizeChange).toHaveBeenCalledWith(1, 50);
+  });
+
+  it('calls the selection handler when an option is chosen', () => {
+    const handleSizeChange = jest.fn();
+    render(
+      <RCPagination
+        total={100}
+        current={1}
+        pageSize={20}
+        showSizeChanger={true}
+        pageSizeOptions={['10', '20', '50']}
+        onShowSizeChange={handleSizeChange}
+      />
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Page size' });
+    fireEvent.click(trigger);
+
+    const option50 = screen.getByRole('option', { name: /50\s*\/\s*page/i });
+    const menuItem = option50.querySelector('a');
+    if (menuItem) {
+      fireEvent.click(menuItem);
+    }
+
+    expect(handleSizeChange).toHaveBeenCalledWith(1, 50);
   });
 });

@@ -112,4 +112,76 @@ export const PaginationStyled = styled<PropsWithChildren<any>>(Pagination)`
   select:focus {
     border-color: ${buttonColor};
   }
+
+  /* Page size picker with Blueprint Select */
+  .rc-pagination-options-size-changer {
+    .bp5-button {
+      min-width: 100px;
+      height: 28px;
+      padding: 0 32px 0 11px;
+      font-size: 12px;
+      font-family: 'Museo Sans 300', sans-serif;
+      font-weight: 400;
+      color: var(--ui-pagination-text);
+      background-color: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      text-align: left;
+      justify-content: flex-start;
+      box-shadow: none;
+
+      .bp5-button-text {
+        flex: 1;
+      }
+
+      .page-size-caret {
+        position: absolute;
+        right: 16px;
+        color: var(--color-muted-foreground);
+        font-size: 10px;
+        line-height: 1;
+      }
+
+      &:hover,
+      &:focus,
+      &.bp5-active {
+        border-color: ${buttonColor};
+        background-color: var(--color-card);
+        box-shadow: none;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  /* Page size dropdown menu */
+  .bp5-select-popover .bp5-menu {
+    min-width: 100px;
+    padding: 0;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    box-shadow: 0 0 4px var(--color-border);
+
+    .bp5-menu-item {
+      padding: 7px 10px;
+      font-size: 12px;
+      font-family: 'Museo Sans 300', sans-serif;
+      color: var(--ui-pagination-text);
+      border-radius: 0;
+
+      &.bp5-active {
+        background-color: ${buttonColor};
+        color: var(--ui-active-foreground);
+      }
+
+      &:hover {
+        background-color: ${buttonColor};
+        color: var(--ui-active-foreground);
+      }
+    }
+  }
 `;

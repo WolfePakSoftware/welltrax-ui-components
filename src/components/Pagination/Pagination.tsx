@@ -1,10 +1,18 @@
-import { HTMLSelect, Icon } from '@blueprintjs/core';
+import { Button, Icon, MenuItem } from '@blueprintjs/core';
+import { Select } from '@blueprintjs/select';
 import React, { useEffect, useState } from 'react';
 import { IPagination } from './types';
 import { PaginationStyled } from './styles';
 
-const NativeSelect = (props: any) => {
-  const options = React.Children.map(props.children, (child: any) => {
+interface PageSizeOption {
+  label: string;
+  value: string;
+}
+
+const PageSizeSelect = Select.ofType<PageSizeOption>();
+
+const StyledPageSizeSelect = (props: any) => {
+  const options: PageSizeOption[] = React.Children.map(props.children, (child: any) => {
     if (child && child.props) {
       return {
         label: child.props.children,
@@ -14,25 +22,50 @@ const NativeSelect = (props: any) => {
     return null;
   }).filter(Boolean);
 
-  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+  const selectedOption = options.find(opt => opt.value === props.value) || options[0];
+
+  const handleSelect = (item: PageSizeOption) => {
     if (props.onChange) {
-      props.onChange(event.target.value);
+      props.onChange(item.value);
     }
   };
 
   return (
-    <HTMLSelect
+    <PageSizeSelect
+      items={options}
+      activeItem={selectedOption}
+      onItemSelect={handleSelect}
+      filterable={false}
       disabled={props.disabled}
       className={props.className}
-      value={props.value}
-      onChange={handleChange}
-      options={options}
-      iconName="caret-down"
-    />
+      itemRenderer={(item, { handleClick, handleFocus, modifiers }) => (
+        <MenuItem
+          key={item.value}
+          text={item.label}
+          onClick={handleClick}
+          onFocus={handleFocus}
+          active={modifiers.active}
+          roleStructure="listoption"
+          selected={item.value === selectedOption.value}
+        />
+      )}
+      popoverProps={{
+        placement: 'bottom-start',
+        matchTargetWidth: true,
+        minimal: true,
+      }}
+    >
+      <Button
+        disabled={props.disabled}
+        text={selectedOption.label}
+        aria-label="Page size"
+        rightIcon={<span className="page-size-caret">▾</span>}
+      />
+    </PageSizeSelect>
   );
 };
 
-NativeSelect.Option = ({ children, value }: any) => null;
+StyledPageSizeSelect.Option = ({ children, value }: any) => null;
 
 export const RCPagination = (props: IPagination) => {
   const [local, setLocal] = useState({});
@@ -46,7 +79,7 @@ export const RCPagination = (props: IPagination) => {
     <PaginationStyled
       disabled={props.disabled}
       showSizeChanger={props.total === 0 ? false : props.showSizeChanger}
-      selectComponentClass={NativeSelect as any}
+      selectComponentClass={StyledPageSizeSelect as any}
       locale={local}
       {...props}
       nextIcon={
