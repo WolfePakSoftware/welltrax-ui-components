@@ -1,3 +1,17 @@
+# [2.0.0-beta.2](https://github.com/WolfePakSoftware/welltrax-ui-components/compare/v2.0.0-beta.1...v2.0.0-beta.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **pagination:** keep the page size list's keyboard and names as before (56310) ([8c8887e](https://github.com/WolfePakSoftware/welltrax-ui-components/commit/8c8887e3dd6d9e9a706e38c6d802641eb2750e68))
+* **pagination:** restore the styled page size list (56310) ([558fa0e](https://github.com/WolfePakSoftware/welltrax-ui-components/commit/558fa0e9cbff9347782e71edbbbaadf2a14eff64))
+* **pagination:** restore the styled page size list (56310) ([#42](https://github.com/WolfePakSoftware/welltrax-ui-components/issues/42)) ([e77d1ad](https://github.com/WolfePakSoftware/welltrax-ui-components/commit/e77d1ad22e7d1e0aa55a721fe00b928756febef8))
+
+
+### Features
+
+* **pagination:** let the app name the page size picker and drop unused select styles (56310) ([81ef7b7](https://github.com/WolfePakSoftware/welltrax-ui-components/commit/81ef7b73a4fa6b330ce6a172a6023af594dd5b32))
+
 # [2.0.0-beta.1](https://github.com/WolfePakSoftware/welltrax-ui-components/compare/v1.3.0-beta.99...v2.0.0-beta.1) (2026-12-17)
 
 
